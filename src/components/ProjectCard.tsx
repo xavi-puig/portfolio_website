@@ -35,7 +35,7 @@ export function ProjectCard({ project, index, featured = false, fillRow = false 
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
         ) : (
-          <span className="absolute inset-0 grid place-items-center text-6xl transition-transform duration-700 ease-out group-hover:scale-110">
+          <span className="absolute inset-0 grid place-items-center text-5xl transition-transform duration-700 ease-out group-hover:scale-110">
             {icon}
           </span>
         )}
