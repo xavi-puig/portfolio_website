@@ -7,6 +7,6 @@ export const profile = {
   focus: ["Senior Product Manager", "Former Senior Product Designer"],
   tagline: "building AI products people love.",
   linkedin: "https://www.linkedin.com/in/xpuig1/",
-  github: "https://github.com/zeropandes04",
+  github: "https://github.com/xavi-puig",
   avatarUrl: "/avatar.jpg", // Place your photo at public/avatar.jpg
 };
