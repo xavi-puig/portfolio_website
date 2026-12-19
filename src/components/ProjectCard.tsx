@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Project } from "@/lib/notion";
-import { coverGradient, getProjectColor, getProjectIcon } from "@/lib/colors";
+import { getProjectIcon, getTone, toneStyle } from "@/lib/colors";
 import { ArrowUpRight } from "./Icons";
 
 interface Props {
@@ -11,8 +11,8 @@ interface Props {
 }
 
 export function ProjectCard({ project, index, featured = false, fillRow = false }: Props) {
-  const { hex } = getProjectColor(project.color);
-  const icon = getProjectIcon(project);
+  const tone = getTone(index);
+  const icon = getProjectIcon(project, tone);
 
   return (
     <Link
@@ -23,10 +23,8 @@ export function ProjectCard({ project, index, featured = false, fillRow = false 
     >
       {/* Cover */}
       <div
-        className={`relative overflow-hidden rounded-3xl ring-1 ring-line bg-surface ${
-          "h-40"
-        }`}
-        style={project.coverUrl ? undefined : { background: coverGradient(hex) }}
+        className={`relative h-40 overflow-hidden rounded-3xl ring-1 ring-line bg-surface ${project.coverUrl ? "" : "tone-cover"}`}
+        style={project.coverUrl ? undefined : toneStyle(tone)}
       >
         {project.coverUrl ? (
           // eslint-disable-next-line @next/next/no-img-element

@@ -91,6 +91,28 @@ body {
   color: #fff;
 }
 
+/* Project tone gradients: vars set inline via toneStyle(). In dark mode the
+   tones are blended into the background so they don't glare. */
+.tone-cover {
+  background: linear-gradient(135deg, var(--tone-from) 0%, var(--tone-to) 100%);
+}
+:root[data-theme="dark"] .tone-cover {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--tone-from) 28%, var(--bg)) 0%,
+    color-mix(in srgb, var(--tone-to) 45%, var(--bg)) 100%
+  );
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tone-cover {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--tone-from) 28%, var(--bg)) 0%,
+      color-mix(in srgb, var(--tone-to) 45%, var(--bg)) 100%
+    );
+  }
+}
+
 /* Subtle entrance for page content */
 @keyframes rise {
   from { opacity: 0; transform: translateY(8px); }
