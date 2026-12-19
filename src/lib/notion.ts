@@ -19,7 +19,6 @@ export interface Project {
   description: string;
   coverUrl: string | null;
   icon: string | null; // Notion page icon, emoji only
-  color: string;
   order: number;
   published: boolean;
 }
@@ -72,15 +71,6 @@ function getTextProp(page: PageObjectResponse, name: string): string {
   return "";
 }
 
-function getSelectProp(page: PageObjectResponse, name: string): string {
-  const prop = getProp(page, name) as {
-    type: string;
-    select?: { name: string } | null;
-  } | null;
-  if (!prop || prop.type !== "select" || !prop.select) return "blue";
-  return prop.select.name.toLowerCase();
-}
-
 function getCheckboxProp(page: PageObjectResponse, name: string): boolean {
   const prop = getProp(page, name) as {
     type: string;
@@ -119,7 +109,6 @@ function pageToProject(page: PageObjectResponse): Project {
     description: getTextProp(page, "Description"),
     coverUrl: getFilesProp(page, "Cover") ?? getCover(page),
     icon: getIcon(page),
-    color: getSelectProp(page, "Color"),
     order: getNumberProp(page, "Order"),
     published: getCheckboxProp(page, "Published"),
   };

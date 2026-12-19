@@ -1,28 +1,32 @@
-// Maps the Notion "Color" select to a hex accent + fallback emoji, used when a
-// project has no Notion page icon.
-const PROJECT_COLORS: Record<string, { hex: string; icon: string }> = {
-  green: { hex: "#10b981", icon: "🧾" },
-  blue: { hex: "#3d79f2", icon: "📊" },
-  yellow: { hex: "#f2ba52", icon: "🌍" },
-  red: { hex: "#f43f5e", icon: "💍" },
-  purple: { hex: "#8b5cf6", icon: "💡" },
-  orange: { hex: "#f29c50", icon: "⚡" },
-  pink: { hex: "#ec4899", icon: "✨" },
-  gray: { hex: "#6b7280", icon: "📁" },
-};
+// Eight soft two-tone gradients that rotate across projects by position, so the
+// homepage reads as one publication rather than a colour-coded dashboard.
+// `icon` is the fallback emoji when a project has no Notion page icon.
+const TONES = [
+  { name: "terracotta", from: "#E9B49B", to: "#D78E72", icon: "🧾" },
+  { name: "ochre", from: "#EBD59D", to: "#D8B96E", icon: "📊" },
+  { name: "olive", from: "#C2C5A7", to: "#A4AA85", icon: "🌍" },
+  { name: "eucalyptus", from: "#B4D4C7", to: "#82A99B", icon: "💡" },
+  { name: "denim", from: "#B1C3DA", to: "#819BB9", icon: "⚡" },
+  { name: "plum", from: "#D0B9CE", to: "#AA91A7", icon: "✨" },
+  { name: "brick", from: "#E2AAA2", to: "#C77E79", icon: "💍" },
+  { name: "stone", from: "#D5D0C5", to: "#B7B0A3", icon: "📁" },
+] as const;
 
-export function getProjectColor(color: string) {
-  return PROJECT_COLORS[color] ?? PROJECT_COLORS.blue;
+export type Tone = (typeof TONES)[number];
+
+/** The tone for a project at `index` in the published, ordered list. */
+export function getTone(index: number): Tone {
+  return TONES[((index % TONES.length) + TONES.length) % TONES.length];
 }
 
-/** The project's Notion page icon, falling back to its colour's emoji. */
-export function getProjectIcon(project: { icon: string | null; color: string }): string {
-  return project.icon ?? getProjectColor(project.color).icon;
+/** Inline vars consumed by the `.tone-cover` class (see globals.css). */
+export function toneStyle(tone: Tone): React.CSSProperties {
+  return { "--tone-from": tone.from, "--tone-to": tone.to } as React.CSSProperties;
 }
 
-/** Soft gradient background for cover placeholders. */
-export function coverGradient(hex: string): string {
-  return `radial-gradient(120% 120% at 0% 0%, ${hex}55 0%, transparent 55%), radial-gradient(120% 120% at 100% 100%, ${hex}99 0%, transparent 60%), ${hex}22`;
+/** The project's Notion page icon, falling back to its tone's emoji. */
+export function getProjectIcon(project: { icon: string | null }, tone: Tone): string {
+  return project.icon ?? tone.icon;
 }
 
 export function slugify(text: string): string {

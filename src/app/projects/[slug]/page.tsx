@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getProjectBySlug, getProjects } from "@/lib/notion";
-import { coverGradient, getProjectColor, getProjectIcon, slugify } from "@/lib/colors";
+import { getProjectIcon, getTone, slugify, toneStyle } from "@/lib/colors";
 import { PyramidSection } from "@/components/PyramidSection";
 import { NotionBlocks } from "@/components/NotionBlock";
 import { TableOfContents } from "@/components/TableOfContents";
@@ -43,8 +43,6 @@ export default async function ProjectPage({
 
   if (!project) notFound();
 
-  const { hex } = getProjectColor(project.color);
-  const icon = getProjectIcon(project);
 
   // Stable, unique anchor ids for each H2 section
   const seen = new Map<string, number>();
@@ -58,11 +56,17 @@ export default async function ProjectPage({
     });
 
   const position = projects.findIndex((p) => p.slug === project.slug);
-  const next = projects.length > 1 && position !== -1 ? projects[(position + 1) % projects.length] : null;
+  const nextPosition = (position + 1) % projects.length;
+  const next = projects.length > 1 && position !== -1 ? projects[nextPosition] : null;
+
+  // Tones rotate by position, matching the homepage card
+  const tone = getTone(Math.max(position, 0));
+  const icon = getProjectIcon(project, tone);
+  const nextTone = getTone(nextPosition);
 
   return (
     // --project drives the colour coding (icon tile, section numbers, TOC, quotes)
-    <article style={{ "--project": hex } as React.CSSProperties}>
+    <article style={{ "--project": tone.to } as React.CSSProperties}>
       {/* ── Header ──────────────────────────────────────────────────────── */}
       <header className="rise max-w-5xl mx-auto px-6 pt-10 md:pt-16">
         <Link
@@ -73,8 +77,8 @@ export default async function ProjectPage({
           All projects
         </Link>
         <span
-          className="mt-8 grid place-items-center size-14 rounded-2xl ring-1 ring-line text-2xl"
-          style={{ background: coverGradient(hex) }}
+          className="tone-cover mt-8 grid place-items-center size-14 rounded-2xl ring-1 ring-line text-2xl"
+          style={toneStyle(tone)}
           aria-hidden="true"
         >
           {icon}
@@ -147,11 +151,11 @@ export default async function ProjectPage({
           >
             <div className="flex items-center gap-5 min-w-0">
               <span
-                className="hidden sm:grid place-items-center size-16 md:size-20 shrink-0 rounded-2xl ring-1 ring-line text-3xl transition-transform group-hover:scale-105"
-                style={{ background: coverGradient(getProjectColor(next.color).hex) }}
+                className="tone-cover hidden sm:grid place-items-center size-16 md:size-20 shrink-0 rounded-2xl ring-1 ring-line text-3xl transition-transform group-hover:scale-105"
+                style={toneStyle(nextTone)}
                 aria-hidden="true"
               >
-                {getProjectIcon(next)}
+                {getProjectIcon(next, nextTone)}
               </span>
               <div className="min-w-0">
                 <p className="font-mono text-xs uppercase tracking-[0.18em] text-subtle">Next project</p>
