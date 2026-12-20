@@ -6,24 +6,22 @@ import { ArrowUpRight } from "./Icons";
 interface Props {
   project: Project;
   index: number;
-  featured?: boolean;
-  fillRow?: boolean; // last card alone on its row: stretch it across
+  className?: string; // grid placement from planGrid()
+  tall?: boolean; // taller banner for the lead and feature rows
 }
 
-export function ProjectCard({ project, index, featured = false, fillRow = false }: Props) {
+export function ProjectCard({ project, index, className = "", tall = false }: Props) {
   const tone = getTone(index);
   const icon = getProjectIcon(project, tone);
 
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className={`group block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
-        fillRow ? "sm:col-span-2 lg:col-span-3" : featured ? "lg:col-span-2" : ""
-      }`}
+      className={`group block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${className}`}
     >
       {/* Cover */}
       <div
-        className={`relative h-40 overflow-hidden rounded-3xl ring-1 ring-line bg-surface ${project.coverUrl ? "" : "tone-cover"}`}
+        className={`relative ${tall ? "h-40 lg:h-60" : "h-40"} overflow-hidden rounded-3xl ring-1 ring-line bg-surface ${project.coverUrl ? "" : "tone-cover"}`}
         style={project.coverUrl ? undefined : toneStyle(tone)}
       >
         {project.coverUrl ? (
