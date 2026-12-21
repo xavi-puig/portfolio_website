@@ -232,3 +232,20 @@ function splitByH2(blocks: BlockObjectResponse[]): {
 
   return { sections, intro };
 }
+
+/**
+ * URL of the first image in a project page: the "Cover" property / page cover
+ * when set, otherwise the first top-level image block in the article.
+ * Notion-hosted URLs are signed and expire (~1h), so callers must not cache
+ * the URL itself, only the bytes (see /api/cover/[slug]).
+ */
+export async function getProjectImageUrl(project: Project): Promise<string | null> {
+  if (project.coverUrl) return project.coverUrl;
+  const response = await notion.blocks.children.list({ block_id: project.id, page_size: 100 });
+  for (const block of response.results) {
+    if (isFullBlock(block) && block.type === "image") {
+      return block.image.type === "external" ? block.image.external.url : block.image.file.url;
+    }
+  }
+  return null;
+}
