@@ -19,10 +19,11 @@ function rng(seed: number) {
 const q = (n: number) => Math.round(n * 100) / 100;
 
 /** Deterministic abstract pattern per project, drawn in white over the tone gradient. */
-export function CoverPattern({ seed }: { seed: string }) {
-  const h = hash(seed);
-  const r = rng(h);
-  const kind = h % 4;
+// The pattern type rotates by list position (like the tones), so neighbours never
+// repeat; the slug only seeds the details (centre, wave shape, corner).
+export function CoverPattern({ seed, index }: { seed: string; index: number }) {
+  const r = rng(hash(seed));
+  const kind = index % 4;
   const W = 400, H = 200;
   const stroke = { stroke: "white", fill: "none", strokeWidth: 1.25, vectorEffect: "non-scaling-stroke" as const };
   const els: React.ReactNode[] = [];
@@ -63,7 +64,7 @@ export function CoverPattern({ seed }: { seed: string }) {
       viewBox={`0 0 ${W} ${H}`}
       preserveAspectRatio="xMidYMid slice"
       className="absolute inset-0 h-full w-full"
-      style={{ opacity: 0.5 }}
+      style={{ opacity: 0.25 }}
       aria-hidden="true"
     >
       {els}

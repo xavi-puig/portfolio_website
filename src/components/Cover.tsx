@@ -18,7 +18,7 @@ export function Cover({ project, index, className = "", thumbnail = false }: Pro
       style={toneStyle(tone)}
       aria-hidden="true"
     >
-      <CoverPattern seed={project.slug} />
+      <CoverPattern seed={project.slug} index={index} />
       <span
         className={`absolute inset-0 grid place-items-center transition-transform duration-700 ease-out group-hover:scale-110 ${
           thumbnail ? "text-3xl sm:text-4xl" : "text-6xl"
