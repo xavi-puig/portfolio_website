@@ -50,7 +50,7 @@ All three come from the article's tone (its position in the feed, see
 
 - **Canvas:** `viewBox="0 0 400 240"`, scaled to cover (`slice`). Keep the subject
   inside **x 60–340, y 45–195**. The homepage lead crops to about 5:2, mobile
-  thumbnails to about 7:5, and article covers to 16:9.
+  thumbnails to about 7:5, and article covers to 21:9 (16:9 on mobile).
 - **One idea, a few shapes.** Mostly empty space, with the subject centred or
   set slightly off centre. It must still read at 112 × 80 px (the mobile thumbnail).
 - **Strokes:** use the `line` preset, with round caps and joins. Widths: 7 for primary, 5 for
