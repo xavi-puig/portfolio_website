@@ -6,6 +6,7 @@ import { PyramidSection } from "@/components/PyramidSection";
 import { NotionBlocks } from "@/components/NotionBlock";
 import { TableOfContents } from "@/components/TableOfContents";
 import { ArrowLeft, ArrowRight } from "@/components/Icons";
+import { Illustration, hasIllustration } from "@/components/Illustrations";
 
 export const dynamic = "force-dynamic";
 
@@ -63,6 +64,7 @@ export default async function ProjectPage({
   const tone = getTone(Math.max(position, 0));
   const icon = getProjectIcon(project, tone);
   const nextTone = getTone(nextPosition);
+  const illustrated = hasIllustration(project.slug);
 
   return (
     // --project drives the colour coding (icon tile, section numbers, TOC, quotes)
@@ -76,14 +78,17 @@ export default async function ProjectPage({
           <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-0.5" />
           All projects
         </Link>
-        <span
-          className="tone-cover mt-8 grid place-items-center size-14 rounded-2xl ring-1 ring-line text-2xl"
-          style={toneStyle(tone)}
-          aria-hidden="true"
-        >
-          {icon}
-        </span>
-        <h1 className="mt-6 text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.05] text-fg max-w-4xl">
+        {/* Emoji tile only when there's no illustration to carry the identity */}
+        {!illustrated && (
+          <span
+            className="tone-cover mt-8 grid place-items-center size-14 rounded-2xl ring-1 ring-line text-2xl"
+            style={toneStyle(tone)}
+            aria-hidden="true"
+          >
+            {icon}
+          </span>
+        )}
+        <h1 className={`${illustrated ? "mt-8" : "mt-6"} text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.05] text-fg max-w-4xl`}>
           {project.title}
         </h1>
         {project.description && (
@@ -93,14 +98,26 @@ export default async function ProjectPage({
         )}
       </header>
 
-      {/* ── Cover (only when the project has a real image) ───────────────── */}
-      {project.coverUrl && (
+      {/* ── Cover: the article's illustration, else its real image ────────── */}
+      {illustrated ? (
         <div className="max-w-5xl mx-auto px-6 mt-12 md:mt-16">
-          <div className="relative aspect-[16/9] overflow-hidden rounded-3xl ring-1 ring-line bg-surface">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={project.coverUrl} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          <div
+            className="illo-cover relative aspect-[16/9] overflow-hidden rounded-3xl ring-1 ring-line"
+            style={toneStyle(tone)}
+            aria-hidden="true"
+          >
+            <Illustration slug={project.slug} />
           </div>
         </div>
+      ) : (
+        project.coverUrl && (
+          <div className="max-w-5xl mx-auto px-6 mt-12 md:mt-16">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl ring-1 ring-line bg-surface">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={project.coverUrl} alt="" className="absolute inset-0 w-full h-full object-cover" />
+            </div>
+          </div>
+        )
       )}
 
       {/* ── Content ─────────────────────────────────────────────────────── */}

@@ -103,6 +103,28 @@ body {
     color-mix(in srgb, var(--tone-to) 45%, var(--bg)) 100%
   );
 }
+/* Three-colour illustrated covers: flat tone, an ink and a paper accent of the same hue */
+.illo-cover {
+  --illo-bg: var(--tone-from);
+  --illo-accent: color-mix(in srgb, var(--tone-from) 22%, #fffaf2);
+  --illo-blend: multiply;
+  background: var(--illo-bg);
+  color: color-mix(in srgb, var(--tone-to) 24%, #17130f);
+}
+:root[data-theme="dark"] .illo-cover {
+  --illo-bg: color-mix(in srgb, var(--tone-to) 34%, var(--bg));
+  --illo-accent: color-mix(in srgb, var(--tone-to) 75%, var(--bg));
+  --illo-blend: normal;
+  color: var(--tone-from);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .illo-cover {
+    --illo-bg: color-mix(in srgb, var(--tone-to) 34%, var(--bg));
+    --illo-accent: color-mix(in srgb, var(--tone-to) 75%, var(--bg));
+  --illo-blend: normal;
+    color: var(--tone-from);
+  }
+}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .tone-cover {
     background: linear-gradient(
@@ -139,3 +161,6 @@ body {
 .prose-content ul, .prose-content ol { margin-top: 1rem; margin-bottom: 1.25rem; }
 .prose-content li::marker { color: var(--subtle); }
 .prose-content > :first-child { margin-top: 0; }
+.illo-blend {
+  mix-blend-mode: var(--illo-blend);
+}
