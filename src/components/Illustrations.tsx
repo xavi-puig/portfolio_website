@@ -4,7 +4,7 @@
 // All three are set per tone in globals.css (.illo-cover).
 // The viewBox is 400×240; keep the subject inside x 60–340, y 45–195 so it
 // survives the wide lead crop and the small thumbnail crop.
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 const K = "var(--illo-bg)"; // knockout: the background colour drawn over ink
 const A = "var(--illo-accent)"; // accent: the third colour
@@ -190,12 +190,39 @@ export function hasIllustration(slug: string): boolean {
   return slug in ILLUSTRATIONS;
 }
 
+// Lo-fi riso treatment, applied to every illustration:
+// - a misregistered copy in the accent colour, offset and half transparent
+// - see-through ink that blends with what's under it (multiply; screen in dark mode)
+// - slightly wobbly edges (displacement) and paper grain (noise)
 export function Illustration({ slug }: { slug: string }) {
   const art = ILLUSTRATIONS[slug];
   if (!art) return null;
+  const id = `illo-${slug}`;
   return (
     <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
-      {art}
+      <defs>
+        <filter id={`${id}-rough`} x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves={2} seed={3} />
+          <feDisplacementMap in="SourceGraphic" scale={4} />
+        </filter>
+        <filter id={`${id}-grain`}>
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+      </defs>
+      <g filter={`url(#${id}-rough)`}>
+        <g
+          transform="translate(6 5)"
+          opacity={0.55}
+          style={{ color: "var(--illo-accent)", "--illo-bg": "transparent" } as CSSProperties}
+        >
+          {art}
+        </g>
+        <g opacity={0.9} className="illo-blend">
+          {art}
+        </g>
+      </g>
+      <rect width="400" height="240" filter={`url(#${id}-grain)`} opacity={0.14} className="illo-blend" />
     </svg>
   );
 }
