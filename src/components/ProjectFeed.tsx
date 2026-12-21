@@ -2,7 +2,8 @@
 
 // Homepage feed, Medium-style: one lead story, a list of smaller stories,
 // and an aside with top picks and topics. Topic filtering is client-side
-// (synced to ?topic=) so the page stays statically rendered with ISR.
+// (synced to ?topic=a,b) so the page stays statically rendered with ISR.
+// Several topics can be selected; a story shows if it has any of them.
 import { useMemo, useSyncExternalStore } from "react";
 import Link from "next/link";
 import type { Project } from "@/lib/notion";
@@ -13,7 +14,7 @@ interface Props {
   projects: Project[];
 }
 
-// ?topic= lives in the URL; read it as an external store so the static
+// ?topic= (comma-separated slugs) lives in the URL; read it as an external store so the static
 // render (no URL) and the client agree, and back/forward stays in sync.
 const TOPIC_EVENT = "topicchange";
 function subscribe(onChange: () => void) {
@@ -34,31 +35,40 @@ export function ProjectFeed({ projects }: Props) {
   const picks = useMemo(() => projects.filter((p) => p.pick).slice(0, 3), [projects]);
   const indexOf = (p: Project) => projects.indexOf(p); // stable tone per project
 
-  const topic = topics.find((t) => slugify(t) === param) ?? null;
+  const slugs = new Set(param?.split(",") ?? []);
+  const selected = topics.filter((t) => slugs.has(slugify(t)));
+  const filtering = selected.length > 0;
 
-  function choose(next: string | null) {
+  function choose(next: string[]) {
     const url = new URL(window.location.href);
-    if (next) url.searchParams.set("topic", slugify(next));
+    if (next.length) url.searchParams.set("topic", next.map(slugify).join(","));
     else url.searchParams.delete("topic");
     window.history.replaceState(null, "", url);
     window.dispatchEvent(new Event(TOPIC_EVENT));
   }
 
-  const filtered = topic ? projects.filter((p) => p.topics.includes(topic)) : projects;
+  const toggle = (t: string) => choose(selected.includes(t) ? selected.filter((s) => s !== t) : [...selected, t]);
+
+  const filtered = filtering ? projects.filter((p) => p.topics.some((t) => selected.includes(t))) : projects;
   // Filtered views are a plain list; the lead story is for the full feed
-  const lead = topic ? null : filtered[0];
-  const rest = topic ? filtered : filtered.slice(1);
+  const lead = filtering ? null : filtered[0];
+  const rest = filtering ? filtered : filtered.slice(1);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_17rem] gap-x-14 gap-y-12">
       <div>
-        {topic && (
+        {filtering && (
           <div className="flex items-center justify-between gap-4 pb-4 border-b border-line">
             <p className="text-sm text-muted">
               {filtered.length} {filtered.length === 1 ? "story" : "stories"} in{" "}
-              <span className="font-medium text-fg">{topic}</span>
+              {selected.map((t, i) => (
+                <span key={t}>
+                  {i > 0 && (i === selected.length - 1 ? " or " : ", ")}
+                  <span className="font-medium text-fg">{t}</span>
+                </span>
+              ))}
             </p>
-            <button onClick={() => choose(null)} className="text-sm text-muted hover:text-fg transition-colors">
+            <button onClick={() => choose([])} className="text-sm text-muted hover:text-fg transition-colors">
               Show all
             </button>
           </div>
@@ -102,11 +112,11 @@ export function ProjectFeed({ projects }: Props) {
                 <Label>Topics</Label>
                 <div className="flex flex-wrap gap-2">
                   {topics.map((t) => {
-                    const active = t === topic;
+                    const active = selected.includes(t);
                     return (
                       <button
                         key={t}
-                        onClick={() => choose(active ? null : t)}
+                        onClick={() => toggle(t)}
                         aria-pressed={active}
                         className={`rounded-full px-3.5 py-1.5 text-sm transition-colors ${
                           active ? "bg-fg text-bg" : "bg-surface text-muted ring-1 ring-line hover:text-fg"
