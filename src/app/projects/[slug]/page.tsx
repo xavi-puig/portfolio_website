@@ -102,7 +102,7 @@ export default async function ProjectPage({
       {illustrated ? (
         <div className="max-w-5xl mx-auto px-6 mt-12 md:mt-16">
           <div
-            className="illo-cover relative aspect-[16/9] overflow-hidden rounded-3xl ring-1 ring-line"
+            className="illo-cover relative aspect-[16/9] sm:aspect-[21/9] overflow-hidden rounded-3xl ring-1 ring-line"
             style={toneStyle(tone)}
             aria-hidden="true"
           >
@@ -112,7 +112,7 @@ export default async function ProjectPage({
       ) : (
         project.coverUrl && (
           <div className="max-w-5xl mx-auto px-6 mt-12 md:mt-16">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl ring-1 ring-line bg-surface">
+            <div className="relative aspect-[16/9] sm:aspect-[21/9] overflow-hidden rounded-3xl ring-1 ring-line bg-surface">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={project.coverUrl} alt="" className="absolute inset-0 w-full h-full object-cover" />
             </div>
