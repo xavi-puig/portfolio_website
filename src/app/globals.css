@@ -103,6 +103,22 @@ body {
     color-mix(in srgb, var(--tone-to) 45%, var(--bg)) 100%
   );
 }
+/* Two-colour illustrated covers: flat tone + one ink of the same hue */
+.illo-cover {
+  --illo-bg: var(--tone-from);
+  background: var(--illo-bg);
+  color: color-mix(in srgb, var(--tone-to) 24%, #17130f);
+}
+:root[data-theme="dark"] .illo-cover {
+  --illo-bg: color-mix(in srgb, var(--tone-to) 34%, var(--bg));
+  color: var(--tone-from);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .illo-cover {
+    --illo-bg: color-mix(in srgb, var(--tone-to) 34%, var(--bg));
+    color: var(--tone-from);
+  }
+}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .tone-cover {
     background: linear-gradient(
