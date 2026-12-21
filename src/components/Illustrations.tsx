@@ -1,11 +1,13 @@
-// Two-colour cover illustrations, one per article, keyed by slug.
+// Three-colour cover illustrations, one per article, keyed by slug.
 // Colour 1 is the cover's tone (the background, and "knockouts" via K);
-// colour 2 is the ink (currentColor), set per tone in globals.css (.illo-cover).
+// colour 2 is the ink (currentColor); colour 3 is a paper accent (A).
+// All three are set per tone in globals.css (.illo-cover).
 // The viewBox is 400×240; keep the subject inside x 60–340, y 45–195 so it
 // survives the wide lead crop and the small thumbnail crop.
 import type { ReactNode } from "react";
 
 const K = "var(--illo-bg)"; // knockout: the background colour drawn over ink
+const A = "var(--illo-accent)"; // accent: the third colour
 const line = { fill: "none", stroke: "currentColor", strokeWidth: 7, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 const label = { fill: K, fontWeight: 800, textAnchor: "middle", fontFamily: "inherit" } as const;
 
@@ -13,9 +15,10 @@ const ILLUSTRATIONS: Record<string, ReactNode> = {
   // A guided start: a dotted route from the start flag, two checked visits, a kettlebell
   "first-month-activation": (
     <>
+      <circle cx={315} cy={100} r={50} fill={A} />
       <path d="M75 185 Q120 185 160 155 T240 118 T285 98" {...line} strokeDasharray="1 16" strokeWidth={8} />
       <path d="M75 190 V125" {...line} />
-      <path d="M75 125 L112 137 L75 149 Z" fill="currentColor" />
+      <path d="M75 125 L112 137 L75 149 Z" fill={A} stroke="currentColor" strokeWidth={5} strokeLinejoin="round" />
       {[[160, 155], [240, 118]].map(([x, y]) => (
         <g key={x}>
           <circle cx={x} cy={y} r={17} fill="currentColor" />
@@ -32,8 +35,8 @@ const ILLUSTRATIONS: Record<string, ReactNode> = {
     <>
       <path d="M80 75 H195 L235 120 L195 165 H80 Z" fill="currentColor" />
       <circle cx={210} cy={120} r={9} fill={K} />
-      <text x={135} y={132} fontSize={34} {...label}>FREE</text>
-      <path d="M280 160 C280 128 287 112 300 112 C313 112 320 128 320 160 Z" {...line} />
+      <text x={135} y={132} fontSize={34} {...label} fill={A}>FREE</text>
+      <path d="M280 160 C280 128 287 112 300 112 C313 112 320 128 320 160 Z" {...line} fill={A} />
       <path d="M268 160 H332" {...line} />
       <circle cx={300} cy={104} r={5} fill="currentColor" />
       <circle cx={300} cy={172} r={7} fill="currentColor" />
@@ -44,6 +47,7 @@ const ILLUSTRATIONS: Record<string, ReactNode> = {
   // The agent draws the line, you see the face: one continuous scribble
   "scrawlface-toy-app": (
     <>
+      <circle cx={212} cy={134} r={58} fill={A} />
       <path
         d="M70 182 C100 182 126 166 140 132 C140 84 168 62 200 62 C236 62 262 88 262 125 C262 164 236 188 200 188
            C166 188 144 168 141 138 C150 118 166 106 178 106 C188 106 188 120 178 120 C168 120 168 106 178 106
@@ -63,8 +67,8 @@ const ILLUSTRATIONS: Record<string, ReactNode> = {
       {[82, 164, 246].map((x, i) => (
         <g key={x}>
           <rect x={x + 10} y={70} width={52} height={18} rx={4} fill="currentColor" />
-          <rect x={x} y={92} width={72} height={100} rx={14} fill={i === 0 ? "currentColor" : K} {...(i ? { stroke: "currentColor", strokeWidth: 6 } : {})} />
-          {i === 0 && <rect x={x + 12} y={124} width={48} height={36} rx={4} fill={K} />}
+          <rect x={x} y={92} width={72} height={100} rx={14} fill={i === 0 ? "currentColor" : i === 2 ? A : K} {...(i ? { stroke: "currentColor", strokeWidth: 6 } : {})} />
+          {i === 0 && <rect x={x + 12} y={124} width={48} height={36} rx={4} fill={A} />}
           {i === 1 && <rect x={x + 12} y={124} width={48} height={36} rx={4} fill="currentColor" />}
           {i === 2 && <path d={`M${x + 14} 126 H${x + 58} M${x + 14} 142 H${x + 58} M${x + 14} 158 H${x + 58}`} {...line} strokeWidth={6} />}
         </g>
@@ -75,12 +79,13 @@ const ILLUSTRATIONS: Record<string, ReactNode> = {
   // The grammar of luxury: a hanger, a draped silk, a glint
   "grammar-of-luxury": (
     <>
+      <circle cx={246} cy={104} r={56} fill={A} />
       <path d="M200 66 C200 50 214 48 215 58 C216 64 206 64 200 66 L112 110 H288 Z" {...line} strokeWidth={6} />
       <path
         d="M122 110 H278 C284 150 262 188 242 192 C228 172 214 184 200 196 C186 184 172 172 158 192 C138 188 116 150 122 110 Z"
         fill="currentColor"
       />
-      <path d="M178 122 C176 150 170 170 166 186 M222 122 C226 150 232 168 238 184" {...line} stroke={K} strokeWidth={4} />
+      <path d="M178 122 C176 150 170 170 166 186 M222 122 C226 150 232 168 238 184" {...line} stroke={A} strokeWidth={4} />
       <path d="M312 52 Q314 68 330 70 Q314 72 312 88 Q310 72 294 70 Q310 68 312 52 Z" fill="currentColor" />
     </>
   ),
@@ -92,7 +97,7 @@ const ILLUSTRATIONS: Record<string, ReactNode> = {
       <rect x={168} y={104} width={64} height={84} rx={5} fill={K} />
       <path
         d="M176 150 V62 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 V150 Z"
-        fill={K}
+        fill={A}
         stroke="currentColor"
         strokeWidth={5}
         strokeLinejoin="round"
@@ -112,11 +117,11 @@ const ILLUSTRATIONS: Record<string, ReactNode> = {
       <rect x={128} y={98} width={14} height={30} rx={4} fill="currentColor" />
       <rect x={258} y={98} width={14} height={30} rx={4} fill="currentColor" />
       <rect x={140} y={70} width={120} height={86} rx={22} fill="currentColor" />
-      <circle cx={175} cy={108} r={11} fill={K} />
-      <circle cx={225} cy={108} r={11} fill={K} />
-      <rect x={180} y={132} width={40} height={7} rx={3.5} fill={K} />
+      <circle cx={175} cy={108} r={11} fill={A} />
+      <circle cx={225} cy={108} r={11} fill={A} />
+      <rect x={180} y={132} width={40} height={7} rx={3.5} fill={A} />
       <path d="M170 166 L190 170 L196 184 M230 166 L210 170 L204 184" {...line} strokeWidth={6} />
-      <path d="M191 168 H209 L205 180 H195 Z M195 180 L187 212 L200 224 L213 212 L205 180 Z" fill="currentColor" />
+      <path d="M191 168 H209 L205 180 H195 Z M195 180 L187 212 L200 224 L213 212 L205 180 Z" fill={A} stroke="currentColor" strokeWidth={4} strokeLinejoin="round" />
     </>
   ),
 
@@ -125,9 +130,10 @@ const ILLUSTRATIONS: Record<string, ReactNode> = {
     <>
       <rect x={70} y={78} width={48} height={48} rx={9} fill="currentColor" />
       <text x={94} y={112} fontSize={28} {...label}>A</text>
-      <rect x={72} y={140} width={44} height={44} rx={8} fill="none" stroke="currentColor" strokeWidth={6} />
+      <rect x={72} y={140} width={44} height={44} rx={8} fill={A} stroke="currentColor" strokeWidth={6} />
       <text x={94} y={172} fontSize={28} {...label} fill="currentColor">B</text>
       <path d="M128 132 H176 M166 122 L180 132 L166 142" {...line} strokeWidth={6} />
+      <circle cx={250} cy={128} r={40} fill={A} />
       <path d="M276 83 A52 52 0 1 1 224 83" {...line} />
       <path d="M212 70 L240 80 L216 100 Z" fill="currentColor" />
       {[[302, 128], [250, 180], [198, 128]].map(([x, y]) => (
@@ -157,7 +163,7 @@ const ILLUSTRATIONS: Record<string, ReactNode> = {
             width={22}
             height={(bottom as number) - (top as number)}
             rx={3}
-            fill={solid ? "currentColor" : K}
+            fill={solid ? "currentColor" : A}
             stroke="currentColor"
             strokeWidth={5}
           />
@@ -170,11 +176,11 @@ const ILLUSTRATIONS: Record<string, ReactNode> = {
   "cms-onboarding": (
     <>
       <path d="M80 196 V160 H150 V125 H215 V90 H280 V196 Z" fill="currentColor" />
-      <text x={115} y={188} fontSize={24} {...label}>1</text>
-      <text x={182} y={153} fontSize={24} {...label}>2</text>
-      <text x={247} y={118} fontSize={24} {...label}>3</text>
+      <text x={115} y={188} fontSize={24} {...label} fill={A}>1</text>
+      <text x={182} y={153} fontSize={24} {...label} fill={A}>2</text>
+      <text x={247} y={118} fontSize={24} {...label} fill={A}>3</text>
       <path d="M300 196 V60" {...line} />
-      <path d="M300 60 L336 72 L300 84 Z" fill="currentColor" />
+      <path d="M300 60 L336 72 L300 84 Z" fill={A} stroke="currentColor" strokeWidth={5} strokeLinejoin="round" />
       <path d="M70 196 H340" {...line} strokeWidth={5} />
     </>
   ),
