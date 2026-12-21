@@ -113,6 +113,17 @@ body {
   }
 }
 
+/* Cover inks, after Bradbury Thompson: overprinted process colours.
+   Multiply in light mode so overlaps darken; screen in dark so they lighten. */
+.inks { --red: #d8483a; --yel: #e9b52c; --blu: #2d68b0; --blk: #1c1c1c; color: var(--blk); }
+.inks .op { mix-blend-mode: multiply; }
+:root[data-theme="dark"] .inks { --red: #e4644f; --yel: #f0c548; --blu: #5a8fd6; --blk: #f4efe6; }
+:root[data-theme="dark"] .inks .op { mix-blend-mode: screen; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .inks { --red: #e4644f; --yel: #f0c548; --blu: #5a8fd6; --blk: #f4efe6; }
+  :root:not([data-theme="light"]) .inks .op { mix-blend-mode: screen; }
+}
+
 /* Subtle entrance for page content */
 @keyframes rise {
   from { opacity: 0; transform: translateY(8px); }

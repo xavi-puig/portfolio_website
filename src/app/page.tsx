@@ -2,8 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { getProjects } from "@/lib/notion";
 import { profile } from "@/lib/profile";
-import { ProjectCard } from "@/components/ProjectCard";
-import { planGrid, slotClasses } from "@/lib/layout";
+import { ProjectFeed } from "@/components/ProjectFeed";
 import { ArrowRight } from "@/components/Icons";
 
 export const revalidate = 60; // ISR: revalidate every 60 seconds
@@ -39,24 +38,12 @@ export default async function HomePage() {
 
       {/* ── Projects / Case Studies ─────────────────────────────────────── */}
       <section id="work" className="scroll-mt-24">
-        <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-subtle pb-4 mb-8 border-b border-line">
-          Projects &amp; explorations
-        </h2>
+        <h2 className="sr-only">Projects &amp; explorations</h2>
 
         {projects.length === 0 ? (
           <EmptyState />
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
-            {planGrid(projects.length).map((slot, i) => (
-              <ProjectCard
-                key={projects[i].id}
-                project={projects[i]}
-                index={i}
-                tall={slot.tall}
-                className={slotClasses(slot, i, projects.length)}
-              />
-            ))}
-          </div>
+          <ProjectFeed projects={projects} />
         )}
       </section>
     </div>
