@@ -26,3 +26,4 @@ Hosting: Vercel
 6. /peer-review → consolidate external model reviews
 7. /document → update docs so future sessions start smarter
 8. /learning-opportunity → anytime I want to understand something
+**Cover illustrations:** every article's thumbnail and cover is a hand-drawn, three-colour SVG metaphor in `src/components/Illustrations.tsx`. Follow `docs/illustrations.md` for any new or changed illustration.
