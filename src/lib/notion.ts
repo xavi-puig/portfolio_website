@@ -21,6 +21,8 @@ export interface Project {
   icon: string | null; // Notion page icon, emoji only
   order: number;
   published: boolean;
+  topics: string[]; // Notion "Topics" multi-select
+  pick: boolean; // Notion "Pick" checkbox: shown in the homepage's top picks
 }
 
 export interface PageSection {
@@ -89,6 +91,15 @@ function getNumberProp(page: PageObjectResponse, name: string): number {
   return prop.number ?? 99;
 }
 
+function getMultiSelectProp(page: PageObjectResponse, name: string): string[] {
+  const prop = getProp(page, name) as {
+    type: string;
+    multi_select?: Array<{ name: string }>;
+  } | null;
+  if (!prop || prop.type !== "multi_select" || !prop.multi_select) return [];
+  return prop.multi_select.map((o) => o.name);
+}
+
 function getFilesProp(page: PageObjectResponse, name: string): string | null {
   const prop = getProp(page, name) as {
     type: string;
@@ -111,6 +122,8 @@ function pageToProject(page: PageObjectResponse): Project {
     icon: getIcon(page),
     order: getNumberProp(page, "Order"),
     published: getCheckboxProp(page, "Published"),
+    topics: getMultiSelectProp(page, "Topics"),
+    pick: getCheckboxProp(page, "Pick"),
   };
 }
 
