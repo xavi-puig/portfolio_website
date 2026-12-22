@@ -7,6 +7,7 @@ import { NotionBlocks } from "@/components/NotionBlock";
 import { TableOfContents } from "@/components/TableOfContents";
 import { ArrowLeft, ArrowRight } from "@/components/Icons";
 import { Illustration, hasIllustration } from "@/components/Illustrations";
+import { Cover } from "@/components/Cover";
 
 export const dynamic = "force-dynamic";
 
@@ -63,7 +64,6 @@ export default async function ProjectPage({
   // Tones rotate by position, matching the homepage card
   const tone = getTone(Math.max(position, 0));
   const icon = getProjectIcon(project, tone);
-  const nextTone = getTone(nextPosition);
   const illustrated = hasIllustration(project.slug);
 
   return (
@@ -167,13 +167,12 @@ export default async function ProjectPage({
             className="group flex items-center justify-between gap-6 rounded-3xl border border-line bg-surface/60 p-6 md:p-10 transition-colors hover:bg-surface"
           >
             <div className="flex items-center gap-5 min-w-0">
-              <span
-                className="tone-cover hidden sm:grid place-items-center size-16 md:size-20 shrink-0 rounded-2xl ring-1 ring-line text-3xl transition-transform group-hover:scale-105"
-                style={toneStyle(nextTone)}
-                aria-hidden="true"
-              >
-                {getProjectIcon(next, nextTone)}
-              </span>
+              <Cover
+                project={next}
+                index={nextPosition}
+                thumbnail
+                className="hidden sm:block shrink-0 w-28 h-20 md:w-36 md:h-24 rounded-2xl"
+              />
               <div className="min-w-0">
                 <p className="font-mono text-xs uppercase tracking-[0.18em] text-subtle">Next project</p>
                 <p className="mt-3 text-2xl md:text-4xl font-semibold tracking-tight text-fg truncate transition-colors group-hover:text-accent">
