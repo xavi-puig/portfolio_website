@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getProjectBySlug, getProjects } from "@/lib/notion";
@@ -8,6 +9,8 @@ import { TableOfContents } from "@/components/TableOfContents";
 import { ArrowLeft, ArrowRight } from "@/components/Icons";
 import { Illustration, hasIllustration } from "@/components/Illustrations";
 import { Cover } from "@/components/Cover";
+import { AlsoByMe } from "@/components/AlsoByMe";
+import { pickRelated } from "@/lib/related";
 
 export const dynamic = "force-dynamic";
 
@@ -65,6 +68,10 @@ export default async function ProjectPage({
   const tone = getTone(Math.max(position, 0));
   const icon = getProjectIcon(project, tone);
   const illustrated = hasIllustration(project.slug);
+
+  // "Also by me" note, halfway through articles with at least two sections
+  const related = sections.length >= 2 ? pickRelated(project, projects, next) : null;
+  const noteAfter = Math.floor(sections.length / 2) - 1;
 
   return (
     // --project drives the colour coding (icon tile, section numbers, TOC, quotes)
@@ -143,13 +150,10 @@ export default async function ProjectPage({
           {/* H2-delimited sections */}
           {project.sections.length > 0 ? (
             sections.map((section, i) => (
-              <PyramidSection
-                key={section.id}
-                id={section.id}
-                index={i}
-                label={section.label}
-                blocks={section.blocks}
-              />
+              <Fragment key={section.id}>
+                <PyramidSection id={section.id} index={i} label={section.label} blocks={section.blocks} />
+                {related && i === noteAfter && <AlsoByMe project={related} />}
+              </Fragment>
             ))
           ) : (
             <div className="prose-content">
