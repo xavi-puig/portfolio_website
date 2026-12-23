@@ -156,11 +156,16 @@ body {
 .prose-content strong { color: var(--fg); font-weight: 600; }
 .prose-content h1 { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; color: var(--fg); margin-top: 2.5rem; margin-bottom: 1rem; }
 .prose-content h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; color: var(--fg); margin-top: 2rem; margin-bottom: 0.75rem; }
-.prose-content h3 { font-size: 1.125rem; font-weight: 600; color: var(--fg); margin-top: 1.75rem; margin-bottom: 0.5rem; }
-.prose-content p { margin-bottom: 1.1rem; }
-.prose-content ul, .prose-content ol { margin-top: 1rem; margin-bottom: 1.25rem; }
+.prose-content h3 { font-size: 1.125rem; font-weight: 600; color: var(--fg); margin-top: 2.25rem; margin-bottom: 0.75rem; }
+/* ~1.6× the text size between paragraphs, so each reads as its own block */
+.prose-content p { margin-bottom: 1.6em; }
+/* Empty Notion lines would otherwise add stray gaps */
+.prose-content p:empty { display: none; }
+.prose-content ul, .prose-content ol { margin-top: 1.6em; margin-bottom: 1.6em; }
+.prose-content li > ul, .prose-content li > ol { margin: 0.5em 0 0; }
 .prose-content li::marker { color: var(--subtle); }
 .prose-content > :first-child { margin-top: 0; }
+.prose-content > :last-child { margin-bottom: 0; }
 .illo-blend {
   mix-blend-mode: var(--illo-blend);
 }

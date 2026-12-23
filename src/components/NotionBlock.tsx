@@ -90,7 +90,7 @@ export function NotionBlock({ block }: { block: AnyBlock }) {
 
     case "bulleted_list_item":
       return (
-        <li className="mb-1.5 ml-5 pl-1 list-disc">
+        <li className="mb-2.5 ml-5 pl-1 list-disc">
           <RichTextContent rich={block.bulleted_list_item.rich_text} />
           {block.children && block.children.length > 0 && (
             <ul className="ml-4 mt-1">
@@ -104,7 +104,7 @@ export function NotionBlock({ block }: { block: AnyBlock }) {
 
     case "numbered_list_item":
       return (
-        <li className="mb-1.5 ml-5 pl-1 list-decimal">
+        <li className="mb-2.5 ml-5 pl-1 list-decimal">
           <RichTextContent rich={block.numbered_list_item.rich_text} />
           {block.children && block.children.length > 0 && (
             <ol className="ml-4 mt-1">
@@ -125,7 +125,7 @@ export function NotionBlock({ block }: { block: AnyBlock }) {
 
     case "callout":
       return (
-        <div className="flex gap-4 border border-line bg-surface rounded-2xl p-5 my-6">
+        <div className="flex gap-4 border border-line bg-surface rounded-2xl p-5 my-8">
           {block.callout.icon?.type === "emoji" && (
             <span className="text-xl leading-7">{block.callout.icon.emoji}</span>
           )}
@@ -146,7 +146,7 @@ export function NotionBlock({ block }: { block: AnyBlock }) {
       const caption: RichText[] = block.image.caption ?? [];
       if (!src) return null;
       return (
-        <figure className="my-8">
+        <figure className="my-10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={src}
@@ -173,7 +173,7 @@ export function NotionBlock({ block }: { block: AnyBlock }) {
           ? url.split("/").pop()
           : new URL(url).searchParams.get("v");
         return (
-          <div className="my-8 aspect-video rounded-2xl overflow-hidden ring-1 ring-line">
+          <div className="my-10 aspect-video rounded-2xl overflow-hidden ring-1 ring-line">
             <iframe
               src={`https://www.youtube.com/embed/${videoId}`}
               className="w-full h-full"
@@ -192,7 +192,7 @@ export function NotionBlock({ block }: { block: AnyBlock }) {
 
     case "code":
       return (
-        <pre className="bg-[#0f0f11] text-neutral-100 ring-1 ring-line rounded-2xl p-5 my-6 overflow-x-auto text-sm leading-relaxed font-mono">
+        <pre className="bg-[#0f0f11] text-neutral-100 ring-1 ring-line rounded-2xl p-5 my-8 overflow-x-auto text-sm leading-relaxed font-mono">
           <code>
             <RichTextContent rich={block.code.rich_text} />
           </code>
@@ -215,7 +215,7 @@ export function NotionBlock({ block }: { block: AnyBlock }) {
 
     case "column_list":
       return (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
           {block.children?.map((col: AnyBlock) => (
             <div key={col.id}>
               <NotionBlocks blocks={col.children ?? []} />
@@ -229,7 +229,7 @@ export function NotionBlock({ block }: { block: AnyBlock }) {
 
     case "embed":
       return (
-        <div className="my-8 rounded-2xl overflow-hidden ring-1 ring-line aspect-video">
+        <div className="my-10 rounded-2xl overflow-hidden ring-1 ring-line aspect-video">
           <iframe src={block.embed.url} className="w-full h-full" />
         </div>
       );
@@ -253,7 +253,7 @@ export function NotionBlocks({ blocks }: { blocks: AnyBlock[] }) {
         i++;
       }
       rendered.push(
-        <ul key={`ul-${i}`} className="my-4">
+        <ul key={`ul-${i}`}>
           {items.map((b) => (
             <NotionBlock key={b.id} block={b} />
           ))}
@@ -266,7 +266,7 @@ export function NotionBlocks({ blocks }: { blocks: AnyBlock[] }) {
         i++;
       }
       rendered.push(
-        <ol key={`ol-${i}`} className="my-4">
+        <ol key={`ol-${i}`}>
           {items.map((b) => (
             <NotionBlock key={b.id} block={b} />
           ))}
