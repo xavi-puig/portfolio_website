@@ -10,7 +10,7 @@ rendering in `src/components/case-study/`.
 | Property    | Shows as |
 |-------------|----------|
 | Title       | Page title (H1) and card title |
-| Description | One-line promise under the title, and the card sentence. Open with the main result. |
+| Description | The homepage card sentence: open with the main result. Also the promise under the title when the page has no paragraph before In short. |
 | Topics      | The first topic is the card tag |
 | Order, Pick, Published | Unchanged |
 
@@ -19,19 +19,20 @@ rendering in `src/components/case-study/`.
 Every block is optional: leave one out and nothing is drawn in its place.
 Headings match loosely (case and a trailing colon don't matter).
 
-1. `## In short`, then one paragraph per item, each starting with a **bold label and colon**:
+1. Optional: one short paragraph before `## In short` becomes the promise under the title (otherwise Description is used).
+2. `## In short`, then one paragraph per item, each starting with a **bold label and colon**:
    - **Problem:** …
    - **My role:** …
    - **Key decisions:** … (bullets right after the paragraph belong to it)
    - **Result:** … → shown in its own highlighted block
    - Concept projects: **What I'd test:** … instead of Result (dashed block)
-2. `## Any heading that states the point`: 2 to 4 of these. One short paragraph and one image each.
+3. `## Any heading that states the point`: 2 to 4 of these. One short paragraph and one image each.
    **Write an image caption**: it's the alt text and shows under the image.
-3. `## Impact`: up to three bullets starting with a **bold figure**, e.g. `**+34%** free-to-paid conversion`,
+4. `## Impact`: up to three bullets starting with a **bold figure**, e.g. `**+34%** free-to-paid conversion`,
    become large numbers. Any other text becomes the small "how it was measured" note.
    Concept projects: just write a paragraph describing the test, with no bold figures.
-4. `## What I learned`: two or three bullets.
-5. `## About this case`: short notes (aliases, recreated screens, approximate figures).
+5. `## What I learned`: two or three bullets.
+6. `## About this case`: short notes (aliases, recreated screens, approximate figures).
 
 The "On this page" menu (large screens), the "Also by me" note after the middle story section, the next project and the contact link are added automatically.
 

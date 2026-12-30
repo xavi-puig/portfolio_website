@@ -11,7 +11,7 @@ import { Illustration, hasIllustration } from "@/components/Illustrations";
 import { Cover } from "@/components/Cover";
 import { AlsoByMe } from "@/components/AlsoByMe";
 import { pickRelated } from "@/lib/related";
-import { isCaseStudy, parseCaseStudy, type Block } from "@/lib/caseStudy";
+import { isCaseStudy, parseCaseStudy, plainText, type Block } from "@/lib/caseStudy";
 import { profile } from "@/lib/profile";
 import { InShort, ResultCallout, CaseStudyStory, caseStudyToc } from "@/components/case-study/CaseStudyBody";
 import type { Project } from "@/lib/notion";
@@ -75,7 +75,12 @@ export default async function ProjectPage({
 
   // Case-study template: pages with an "In short" H2 (see docs/case-study-format.md)
   if (isCaseStudy(project.sections)) {
-    const study = parseCaseStudy(project.intro as Block[], project.sections as never);
+    const parsed = parseCaseStudy(project.intro as Block[], project.sections as never);
+    // A paragraph before "In short" is the one-line promise; Description is the fallback
+    // (Description also feeds the homepage card)
+    const [first, ...restIntro] = parsed.intro;
+    const promiseBlock = first?.type === "paragraph" && first.paragraph?.rich_text?.length ? first : null;
+    const study = promiseBlock ? { ...parsed, intro: restIntro } : parsed;
     const toc = caseStudyToc(study);
     const showToc = toc.length > 1;
     const related = pickRelated(project, projects, next);
@@ -98,8 +103,14 @@ export default async function ProjectPage({
             <h1 className="mt-6 text-[2.125rem] sm:text-5xl font-semibold tracking-tight leading-[1.08] text-fg">
               {project.title}
             </h1>
-            {project.description && (
-              <p className="mt-4 text-lg md:text-xl text-muted leading-relaxed max-w-2xl">{project.description}</p>
+            {promiseBlock ? (
+              <p className="mt-4 text-lg md:text-xl text-muted leading-relaxed max-w-2xl">
+                {plainText(promiseBlock.paragraph.rich_text)}
+              </p>
+            ) : (
+              project.description && (
+                <p className="mt-4 text-lg md:text-xl text-muted leading-relaxed max-w-2xl">{project.description}</p>
+              )
             )}
           </header>
 
@@ -113,7 +124,8 @@ export default async function ProjectPage({
             {study.inShort && <InShort data={study.inShort} />}
             {study.result && <ResultCallout data={study.result} />}
 
-            {illustrated && (
+            {/* Cover: the illustration, else the Notion cover, else the emoji tile */}
+            {illustrated ? (
               <div
                 className="illo-cover relative mt-12 aspect-[16/9] overflow-hidden rounded-3xl ring-1 ring-line"
                 style={toneStyle(tone)}
@@ -121,6 +133,13 @@ export default async function ProjectPage({
               >
                 <Illustration slug={project.slug} />
               </div>
+            ) : project.coverUrl ? (
+              <div className="relative mt-12 aspect-[16/9] overflow-hidden rounded-3xl ring-1 ring-line bg-surface">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={project.coverUrl} alt="" className="absolute inset-0 w-full h-full object-cover" />
+              </div>
+            ) : (
+              <Cover project={project} index={Math.max(position, 0)} className="mt-12 aspect-[16/9] rounded-3xl" />
             )}
 
             <div className="mt-14">
