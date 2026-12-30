@@ -140,9 +140,10 @@ function Label({ children }: { children: React.ReactNode }) {
   return <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-subtle mb-6">{children}</h2>;
 }
 
+// One tag per card: the first topic in Notion
 function Kicker({ topics }: { topics: string[] }) {
   if (!topics.length) return null;
-  return <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle mb-2">{topics.join(" · ")}</p>;
+  return <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle mb-2">{topics[0]}</p>;
 }
 
 function LeadStory({ project, index }: { project: Project; index: number }) {
@@ -169,7 +170,7 @@ function StoryRow({ project, index }: { project: Project; index: number }) {
           {project.title}
         </h3>
         {project.description && (
-          <p className="mt-1.5 text-sm sm:text-base text-muted leading-relaxed line-clamp-2">{project.description}</p>
+          <p className="mt-1.5 text-base text-muted leading-relaxed line-clamp-3">{project.description}</p>
         )}
       </div>
       <Cover project={project} index={index} thumbnail className="shrink-0 w-28 h-20 sm:w-44 sm:h-28 rounded-2xl" />

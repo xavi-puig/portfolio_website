@@ -7,12 +7,12 @@
   --bg: #ffffff;
   --fg: #0b0b0c;
   --muted: #5f6368;
-  --subtle: #9aa0a6;
+  --subtle: #6e747a; /* AA on --bg and --surface */
   --line: #ebebeb;
   --surface: #f6f6f5;
 
   /* Brand */
-  --accent: #3d79f2;
+  --accent: #2f6be0; /* AA for link text */
   --accent-soft: #eef3fe;
 }
 
@@ -23,7 +23,7 @@
   --bg: #0b0b0c;
   --fg: #f2f2f2;
   --muted: #a1a1aa;
-  --subtle: #6b6b73;
+  --subtle: #8a8a93;
   --line: #232326;
   --surface: #151517;
   --accent: #6b9bf7;
@@ -36,7 +36,7 @@
     --bg: #0b0b0c;
     --fg: #f2f2f2;
     --muted: #a1a1aa;
-    --subtle: #6b6b73;
+    --subtle: #8a8a93;
     --line: #232326;
     --surface: #151517;
     --accent: #6b9bf7;
@@ -84,6 +84,13 @@ body {
 @layer base {
   h1, h2, h3, h4 { text-wrap: balance; }
   p, li, blockquote, figcaption { text-wrap: pretty; }
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 ::selection {
@@ -149,6 +156,7 @@ body {
   html { scroll-behavior: auto; }
   .rise { animation: none; }
   *, *::before, *::after { transition-duration: 0s !important; }
+  .group:hover [class*="group-hover:scale"], .group:hover [class*="group-hover:translate"] { transform: none !important; }
 }
 
 /* Prose content styles for Notion blocks */
@@ -168,4 +176,19 @@ body {
 .prose-content > :last-child { margin-bottom: 0; }
 .illo-blend {
   mix-blend-mode: var(--illo-blend);
+}
+
+/* Case-study template blocks */
+.prose-tight p { margin-bottom: 0.75em; }
+.prose-tight ul, .prose-tight ol { margin-top: 0.5em; margin-bottom: 0.5em; }
+.prose-tight li { margin-bottom: 0.25rem; }
+.prose-strong { color: var(--fg); font-size: 1.125rem; line-height: 1.6; }
+.prose-note { font-size: 1rem; line-height: 1.65; }
+.prose-note p { margin-bottom: 0.9em; }
+.prose-learned ul, .prose-learned ol { margin-top: 0; }
+.prose-learned li { margin-bottom: 0.75rem; }
+.prose-learned li::marker { color: var(--project, var(--accent)); }
+/* ~65 characters a line on desktop: 18px body in a 34rem column */
+@media (min-width: 768px) {
+  .case-study .prose-content:not(.prose-note) { font-size: 1.125rem; }
 }
