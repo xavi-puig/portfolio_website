@@ -116,31 +116,22 @@ export default async function ProjectPage({
 
           {showToc && (
             <aside className="hidden lg:block lg:col-start-1 lg:row-start-1 lg:row-span-2 pt-14">
-              <TableOfContents items={toc} />
+              {/* The homepage thumbnail, above the menu; both stay in view */}
+              <div className="sticky top-28">
+                <Cover
+                  project={project}
+                  index={Math.max(position, 0)}
+                  thumbnail
+                  className="mb-8 w-full aspect-[11/7] rounded-2xl"
+                />
+                <TableOfContents items={toc} />
+              </div>
             </aside>
           )}
 
           <div className="min-w-0 lg:col-start-2 lg:row-start-2">
             {study.inShort && <InShort data={study.inShort} />}
             {study.result && <ResultCallout data={study.result} />}
-
-            {/* Cover: the illustration, else the Notion cover, else the emoji tile */}
-            {illustrated ? (
-              <div
-                className="illo-cover relative mt-12 aspect-[16/9] overflow-hidden rounded-3xl ring-1 ring-line"
-                style={toneStyle(tone)}
-                aria-hidden="true"
-              >
-                <Illustration slug={project.slug} />
-              </div>
-            ) : project.coverUrl ? (
-              <div className="relative mt-12 aspect-[16/9] overflow-hidden rounded-3xl ring-1 ring-line bg-surface">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={project.coverUrl} alt="" className="absolute inset-0 w-full h-full object-cover" />
-              </div>
-            ) : (
-              <Cover project={project} index={Math.max(position, 0)} className="mt-12 aspect-[16/9] rounded-3xl" />
-            )}
 
             <div className="mt-14">
               {study.intro.length > 0 && (

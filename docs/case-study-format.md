@@ -34,7 +34,7 @@ Headings match loosely (case and a trailing colon don't matter).
 5. `## What I learned`: two or three bullets.
 6. `## About this case`: short notes (aliases, recreated screens, approximate figures).
 
-The "On this page" menu (large screens), the "Also by me" note after the middle story section, the next project and the contact link are added automatically.
+The thumbnail and "On this page" menu (large screens, left column), the "Also by me" note after the middle story section, the next project and the contact link are added automatically.
 
 ## Previewing without Notion
 
