@@ -138,6 +138,28 @@ const ILLUSTRATIONS: Record<string, ReactNode> = {
     </>
   ),
 
+  // Fewer ad sizes, a bigger ad business: one standard frame, echoed outward in
+  // the same shape. One standard that multiplies.
+  "retail-media-platform": (
+    <>
+      {[2.9, 2.2].map((k, i) => (
+        <rect
+          key={k}
+          x={200 - 35 * k}
+          y={120 - 20 * k}
+          width={70 * k}
+          height={40 * k}
+          rx={6}
+          {...line}
+          strokeWidth={[3, 4][i]}
+          opacity={[0.45, 0.7][i]}
+        />
+      ))}
+      <rect x={147.5} y={90} width={105} height={60} rx={6} fill={A} stroke="currentColor" strokeWidth={5} />
+      <rect x={165} y={100} width={70} height={40} rx={4} fill="currentColor" />
+    </>
+  ),
+
   // Redesigning onboarding for activation: a staircase smoothed into one ramp. Less friction.
   "cms-onboarding": (
     <>
