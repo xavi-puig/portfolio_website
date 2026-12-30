@@ -113,7 +113,8 @@ export default async function ProjectPage({
             {study.inShort && <InShort data={study.inShort} />}
             {study.result && <ResultCallout data={study.result} />}
 
-            {illustrated && (
+            {/* Cover: the illustration, else the Notion cover, else the emoji tile */}
+            {illustrated ? (
               <div
                 className="illo-cover relative mt-12 aspect-[16/9] overflow-hidden rounded-3xl ring-1 ring-line"
                 style={toneStyle(tone)}
@@ -121,6 +122,13 @@ export default async function ProjectPage({
               >
                 <Illustration slug={project.slug} />
               </div>
+            ) : project.coverUrl ? (
+              <div className="relative mt-12 aspect-[16/9] overflow-hidden rounded-3xl ring-1 ring-line bg-surface">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={project.coverUrl} alt="" className="absolute inset-0 w-full h-full object-cover" />
+              </div>
+            ) : (
+              <Cover project={project} index={Math.max(position, 0)} className="mt-12 aspect-[16/9] rounded-3xl" />
             )}
 
             <div className="mt-14">
