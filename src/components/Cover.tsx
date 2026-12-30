@@ -10,6 +10,8 @@ interface Props {
   project: Project;
   index: number;
   className?: string;
+  /** "contain" shows the whole drawing in tall frames (see Illustration). */
+  fit?: "cover" | "contain";
   thumbnail?: boolean;
   /** Large covers: the art drifts inside its frame as it scrolls past (globals.css) */
   parallax?: boolean;
@@ -17,7 +19,7 @@ interface Props {
   pageScroll?: boolean;
 }
 
-export function Cover({ project, index, className = "", thumbnail = false, parallax = false, pageScroll = false }: Props) {
+export function Cover({ project, index, className = "", thumbnail = false, parallax = false, pageScroll = false, fit = "cover" }: Props) {
   const tone = getTone(index);
 
   if (hasIllustration(project.slug)) {
@@ -29,7 +31,7 @@ export function Cover({ project, index, className = "", thumbnail = false, paral
       >
         <div className={parallax ? "parallax-layer" : "absolute inset-0"}>
           <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105">
-            <Illustration slug={project.slug} />
+            <Illustration slug={project.slug} fit={fit} />
           </div>
         </div>
       </div>

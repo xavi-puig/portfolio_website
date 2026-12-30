@@ -165,10 +165,15 @@ export function hasIllustration(slug: string): boolean {
 // - slightly wobbly edges (displacement) and paper grain (noise)
 // The misprint copy is its own <svg> layer so scroll motion (globals.css) can move it
 // with a cheap compositor transform, without re-running the filters.
-export function Illustration({ slug }: { slug: string }) {
+// fit "cover" fills and crops the frame (the default). fit "contain" zooms to the
+// subject's safe area and shows it whole, for tall frames like mobile list rows.
+export function Illustration({ slug, fit = "cover" }: { slug: string; fit?: "cover" | "contain" }) {
   const art = artFor(slug);
   if (!art) return null;
-  const id = `illo-${slug}`;
+  const contain = fit === "contain";
+  const id = contain ? `illo-${slug}-fit` : `illo-${slug}`;
+  const viewBox = contain ? "40 30 320 180" : "0 0 400 240";
+  const aspect = contain ? "xMidYMid meet" : "xMidYMid slice";
   const svg = "absolute inset-0 h-full w-full overflow-visible";
   const rough = (name: string) => (
     <filter id={name} x="-5%" y="-5%" width="110%" height="110%">
@@ -180,7 +185,7 @@ export function Illustration({ slug }: { slug: string }) {
     <div className="absolute inset-0">
       {/* isolate: the ink blends with the misprint only; grain then blends over the paper */}
       <div className="absolute inset-0 isolate">
-        <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" className={`${svg} illo-misprint`}>
+        <svg viewBox={viewBox} preserveAspectRatio={aspect} className={`${svg} illo-misprint`}>
           <defs>{rough(`${id}-rough-a`)}</defs>
           <g filter={`url(#${id}-rough-a)`}>
             <g
@@ -192,7 +197,7 @@ export function Illustration({ slug }: { slug: string }) {
             </g>
           </g>
         </svg>
-        <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" className={`${svg} illo-blend`}>
+        <svg viewBox={viewBox} preserveAspectRatio={aspect} className={`${svg} illo-blend`}>
           <defs>{rough(`${id}-rough`)}</defs>
           <g filter={`url(#${id}-rough)`} opacity={0.9}>
             {art}
