@@ -149,7 +149,7 @@ function Kicker({ topics }: { topics: string[] }) {
 function LeadStory({ project, index }: { project: Project; index: number }) {
   return (
     <Link href={`/projects/${project.slug}`} className="group block pb-10 border-b border-line">
-      <Cover project={project} index={index} className="h-56 sm:h-72 rounded-3xl" />
+      <Cover project={project} index={index} parallax className="h-56 sm:h-72 rounded-3xl" />
       <div className="mt-6">
         <Kicker topics={project.topics} />
         <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-fg transition-colors group-hover:text-accent">

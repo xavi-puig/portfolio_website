@@ -76,3 +76,9 @@ All three come from the article's tone (its position in the feed, see
    the exact Notion `Slug`, with a one-line comment naming the metaphor.
 3. Check it in light and dark mode, as a thumbnail, as the homepage lead and as the article cover.
 4. If a slug changes in Notion, rename the key, or the article falls back to the emoji.
+
+## Scroll motion
+
+- `Illustration` renders three stacked layers: the misprint copy, the ink (isolated together so the ink blends with the misprint only) and the grain. Keep the misprint as its own `<svg>`: scroll motion moves it with a cheap transform.
+- Motion lives in `globals.css` under "Scroll parallax". `--parallax` is the total travel (24px desktop, 12px phone); set it to `0` to turn it off. It is off for reduced motion and in browsers without scroll-driven animations.
+- Only decorative art moves: large covers drift inside their frame (`<Cover parallax>`, the old-format page cover), and every illustration's misprint layer slips a few pixels. Never animate article images, text or figures.

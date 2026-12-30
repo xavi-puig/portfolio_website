@@ -161,37 +161,53 @@ export function hasIllustration(slug: string): boolean {
 
 // Lo-fi riso treatment, applied to every illustration:
 // - a misregistered copy in the accent colour, offset and half transparent
-// - see-through ink that blends with what's under it (multiply; screen in dark mode)
+// - see-through ink that blends with what's under it (multiply; normal in dark mode)
 // - slightly wobbly edges (displacement) and paper grain (noise)
+// The misprint copy is its own <svg> layer so scroll motion (globals.css) can move it
+// with a cheap compositor transform, without re-running the filters.
 export function Illustration({ slug }: { slug: string }) {
   const art = artFor(slug);
   if (!art) return null;
   const id = `illo-${slug}`;
+  const svg = "absolute inset-0 h-full w-full overflow-visible";
+  const rough = (name: string) => (
+    <filter id={name} x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves={2} seed={3} />
+      <feDisplacementMap in="SourceGraphic" scale={4} />
+    </filter>
+  );
   return (
-    <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
-      <defs>
-        <filter id={`${id}-rough`} x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves={2} seed={3} />
-          <feDisplacementMap in="SourceGraphic" scale={4} />
-        </filter>
-        <filter id={`${id}-grain`}>
-          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-      </defs>
-      <g filter={`url(#${id}-rough)`}>
-        <g
-          transform="translate(6 5)"
-          opacity={0.55}
-          style={{ color: "var(--illo-accent)", "--illo-bg": "transparent" } as CSSProperties}
-        >
-          {art}
-        </g>
-        <g opacity={0.9} className="illo-blend">
-          {art}
-        </g>
-      </g>
-      <rect width="400" height="240" filter={`url(#${id}-grain)`} opacity={0.14} className="illo-blend" />
-    </svg>
+    <div className="absolute inset-0">
+      {/* isolate: the ink blends with the misprint only; grain then blends over the paper */}
+      <div className="absolute inset-0 isolate">
+        <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" className={`${svg} illo-misprint`}>
+          <defs>{rough(`${id}-rough-a`)}</defs>
+          <g filter={`url(#${id}-rough-a)`}>
+            <g
+              transform="translate(6 5)"
+              opacity={0.55}
+              style={{ color: "var(--illo-accent)", "--illo-bg": "transparent" } as CSSProperties}
+            >
+              {art}
+            </g>
+          </g>
+        </svg>
+        <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" className={`${svg} illo-blend`}>
+          <defs>{rough(`${id}-rough`)}</defs>
+          <g filter={`url(#${id}-rough)`} opacity={0.9}>
+            {art}
+          </g>
+        </svg>
+      </div>
+      <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" className={`${svg} illo-blend`}>
+        <defs>
+          <filter id={`${id}-grain`}>
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+        </defs>
+        <rect width="400" height="240" filter={`url(#${id}-grain)`} opacity={0.14} />
+      </svg>
+    </div>
   );
 }

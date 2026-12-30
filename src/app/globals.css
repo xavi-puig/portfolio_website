@@ -192,3 +192,47 @@ body {
 @media (min-width: 768px) {
   .case-study .prose-content:not(.prose-note) { font-size: 1.125rem; }
 }
+
+/* ── Scroll parallax ───────────────────────────────────────────────────────
+   Decorative art only (illustrations and cover patterns); never text, figures
+   or article images. CSS scroll-driven animations, transform only, so it runs
+   on the compositor and never changes layout or scrolling. Browsers without
+   support, and visitors who prefer reduced motion, get the still image.
+   --parallax is the total travel: set it to 0 to turn everything off. */
+:root { --parallax: 24px; }
+@media (max-width: 639px) { :root { --parallax: 12px; } }
+
+/* Art layer, slightly taller than its frame so the drift never shows an edge */
+.parallax-layer {
+  position: absolute;
+  inset: calc(var(--parallax) * -0.5) 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Timeline = the cover frame crossing the screen. Named on the frame because
+       its overflow clipping would make view() on the inner layers track the frame. */
+    .illo-cover, .tone-cover { view-timeline: --illo block; }
+    /* Whole art drifts against the page */
+    .parallax-layer {
+      animation: parallax-drift linear both;
+      animation-timeline: --illo;
+    }
+    /* Riso misprint layer slips a few pixels against the ink */
+    .illo-misprint {
+      animation: misprint-drift linear both;
+      animation-timeline: --illo;
+    }
+    /* Sticky covers barely move on screen: follow reading progress instead */
+    .illo-page .illo-misprint { animation-timeline: scroll(root); }
+  }
+}
+
+@keyframes parallax-drift {
+  from { transform: translateY(calc(var(--parallax) * -0.5)); }
+  to { transform: translateY(calc(var(--parallax) * 0.5)); }
+}
+@keyframes misprint-drift {
+  from { transform: translate(calc(var(--parallax) * -0.125), calc(var(--parallax) * -0.08)); }
+  to { transform: translate(calc(var(--parallax) * 0.125), calc(var(--parallax) * 0.08)); }
+}
