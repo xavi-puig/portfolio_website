@@ -84,7 +84,7 @@ export default async function ProjectPage({
         {/* On large screens: "On this page" runs down the left from the top */}
         <div
           className={`mx-auto px-6 ${
-            showToc ? "max-w-3xl lg:max-w-5xl lg:grid lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-x-16" : "max-w-3xl"
+            showToc ? "max-w-3xl lg:max-w-[calc(180px+47rem)] lg:grid lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-x-16" : "max-w-3xl"
           }`}
         >
           <header className="rise pt-8 md:pt-14 min-w-0 lg:col-start-2">
@@ -134,7 +134,7 @@ export default async function ProjectPage({
           </div>
         </div>
 
-        <div className={`mx-auto px-6 mt-20 ${showToc ? "max-w-3xl lg:max-w-5xl lg:pl-[calc(180px+4rem+1.5rem)]" : "max-w-3xl"}`}>
+        <div className={`mx-auto px-6 mt-20 ${showToc ? "max-w-3xl lg:max-w-[calc(180px+47rem)] lg:pl-[calc(180px+4rem+1.5rem)]" : "max-w-3xl"}`}>
           <NextProject next={next} nextPosition={nextPosition} compact />
           <p className="mt-6 text-base text-muted">
             <a
