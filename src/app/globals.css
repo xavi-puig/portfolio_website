@@ -188,7 +188,9 @@ body {
 .prose-learned ul, .prose-learned ol { margin-top: 0; }
 .prose-learned li { margin-bottom: 0.75rem; }
 .prose-learned li::marker { color: var(--project, var(--accent)); }
-/* ~65 characters a line on desktop: 18px body in a 34rem column */
+/* Wide page, readable text: on desktop body is 18px and paragraphs stop at
+   ~65 characters, while headings, figures, images and stats use the full width */
 @media (min-width: 768px) {
   .case-study .prose-content:not(.prose-note) { font-size: 1.125rem; }
+  .case-study .prose-content :is(p, ul, ol, blockquote) { max-width: 34rem; }
 }

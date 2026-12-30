@@ -78,7 +78,7 @@ export default async function ProjectPage({
     const study = parseCaseStudy(project.intro as Block[], project.sections as never);
     return (
       <article className="case-study" style={{ "--project": tone.to } as React.CSSProperties}>
-        <div className="max-w-[37rem] mx-auto px-6">
+        <div className="max-w-3xl mx-auto px-6">
           <header className="rise pt-8 md:pt-14">
             <Link
               href="/#work"
@@ -91,7 +91,7 @@ export default async function ProjectPage({
               {project.title}
             </h1>
             {project.description && (
-              <p className="mt-4 text-lg md:text-xl text-muted leading-relaxed">{project.description}</p>
+              <p className="mt-4 text-lg md:text-xl text-muted leading-relaxed max-w-2xl">{project.description}</p>
             )}
           </header>
 
@@ -118,7 +118,7 @@ export default async function ProjectPage({
           </div>
         </div>
 
-        <div className="max-w-[37rem] mx-auto px-6 mt-20">
+        <div className="max-w-3xl mx-auto px-6 mt-20">
           <NextProject next={next} nextPosition={nextPosition} compact />
           <p className="mt-6 text-base text-muted">
             <a
