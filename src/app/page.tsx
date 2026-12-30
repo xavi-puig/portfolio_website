@@ -29,7 +29,7 @@ export default async function HomePage() {
         </h1>
         <Link
           href="/about"
-          className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-fg transition-colors"
+          className="group mt-7 inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg shadow-sm transition-colors hover:bg-accent"
         >
           About me
           <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
