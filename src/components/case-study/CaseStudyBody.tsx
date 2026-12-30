@@ -44,7 +44,7 @@ function Heading({ id, children, small = false }: { id: string; children: ReactN
 
 export function InShort({ data }: { data: NonNullable<CaseStudy["inShort"]> }) {
   return (
-    <section aria-labelledby="in-short" className="mt-8">
+    <section aria-labelledby="in-short" className="mt-8 rounded-2xl border border-line bg-surface/60 p-5 sm:p-6">
       <Heading id="in-short" small>{data.label}</Heading>
       {data.other.length > 0 && (
         <div className="prose-content mt-4">
@@ -52,9 +52,9 @@ export function InShort({ data }: { data: NonNullable<CaseStudy["inShort"]> }) {
         </div>
       )}
       {data.items.length > 0 && (
-        <dl className="mt-4 divide-y divide-line border-y border-line">
+        <dl className="mt-2 divide-y divide-line">
           {data.items.map((item) => (
-            <div key={item.label} className="py-4 sm:grid sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-6">
+            <div key={item.label} className="py-4 last:pb-0 sm:grid sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-6">
               <dt className="text-sm font-semibold text-fg sm:pt-0.5">{item.label}</dt>
               <dd className="prose-content prose-tight mt-1 sm:mt-0">
                 <Blocks blocks={item.blocks} alt={item.label} />
