@@ -163,7 +163,7 @@ function LeadStory({ project, index }: { project: Project; index: number }) {
 
 function StoryRow({ project, index }: { project: Project; index: number }) {
   return (
-    <Link href={`/projects/${project.slug}`} className="group flex items-start gap-5 sm:gap-8 py-7">
+    <Link href={`/projects/${project.slug}`} className="group flex items-stretch sm:items-start gap-5 sm:gap-8 py-7">
       <div className="flex-1 min-w-0">
         <Kicker topics={project.topics} />
         <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-fg line-clamp-2 transition-colors group-hover:text-accent">
@@ -173,7 +173,9 @@ function StoryRow({ project, index }: { project: Project; index: number }) {
           <p className="mt-1.5 text-base text-muted leading-relaxed line-clamp-3">{project.description}</p>
         )}
       </div>
-      <Cover project={project} index={index} thumbnail className="shrink-0 w-28 h-20 sm:w-44 sm:h-28 rounded-2xl" />
+      {/* Mobile: as tall as the text, drawing shown whole. Desktop: fixed landscape thumbnail. */}
+      <Cover project={project} index={index} thumbnail fit="contain" className="sm:hidden shrink-0 w-28 min-h-20 rounded-2xl" />
+      <Cover project={project} index={index} thumbnail className="hidden sm:block shrink-0 w-44 h-28 rounded-2xl" />
     </Link>
   );
 }
