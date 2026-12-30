@@ -1,4 +1,4 @@
-// A case-study visual: fixed 16:10 frame (no layout shift), image letterboxed
+// A case-study visual: fixed 16:9 frame (no layout shift), image letterboxed
 // inside it, tap to open full size so detailed screens stay readable on a phone.
 // Alt text is the Notion image caption; the section heading is a fallback.
 import type { Block, RichText } from "@/lib/caseStudy";
@@ -16,7 +16,7 @@ export function CaseFigure({ block, fallbackAlt }: { block: Block; fallbackAlt: 
         href={src}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative block aspect-[16/10] overflow-hidden rounded-2xl bg-surface ring-1 ring-line"
+        className="group relative block aspect-[16/9] overflow-hidden rounded-2xl bg-surface ring-1 ring-line"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
