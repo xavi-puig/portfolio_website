@@ -138,30 +138,25 @@ const ILLUSTRATIONS: Record<string, ReactNode> = {
     </>
   ),
 
-  // Fewer ad sizes, a bigger ad business: odd-sized pieces in a loose pile become
-  // standard blocks stacked into a tall wall. Standardise, then grow.
+  // Fewer ad sizes, a bigger ad business: one standard frame, echoed outward in
+  // the same shape. One standard that multiplies.
   "retail-media-platform": (
     <>
-      {/* the jumble: odd sizes, odd angles */}
-      <g fill={A} stroke="currentColor" strokeWidth={4} strokeLinejoin="round">
-        <rect x={70} y={166} width={54} height={16} transform="rotate(4 97 174)" />
-        <rect x={80} y={124} width={44} height={30} transform="rotate(-14 102 139)" />
-        <rect x={124} y={146} width={24} height={40} transform="rotate(10 136 166)" />
-        <rect x={100} y={94} width={30} height={20} transform="rotate(-8 115 104)" />
-        <rect x={138} y={112} width={16} height={16} transform="rotate(24 146 120)" />
-      </g>
-      <path d="M172 140 H192 M186 133 L193 140 L186 147" {...line} strokeWidth={4} />
-      {/* the wall: two standard blocks, stacked high, one more on its way */}
-      <g fill="currentColor" stroke={K} strokeWidth={4}>
-        {[0, 1, 2, 3].map((row) =>
-          (row % 2 ? [[210, 30], [240, 60], [300, 30]] : [[210, 60], [270, 60]]).map(([x, w]) => (
-            <rect key={`${row}-${x}`} x={x} y={168 - row * 22} width={w} height={22} />
-          )),
-        )}
-        <rect x={210} y={80} width={60} height={22} />
-      </g>
-      <rect x={272} y={50} width={58} height={22} fill={A} stroke="currentColor" strokeWidth={4} transform="rotate(-6 301 61)" />
-      <path d="M200 192 H340" {...line} strokeWidth={5} />
+      {[2.9, 2.2].map((k, i) => (
+        <rect
+          key={k}
+          x={200 - 35 * k}
+          y={120 - 20 * k}
+          width={70 * k}
+          height={40 * k}
+          rx={6}
+          {...line}
+          strokeWidth={[3, 4][i]}
+          opacity={[0.45, 0.7][i]}
+        />
+      ))}
+      <rect x={147.5} y={90} width={105} height={60} rx={6} fill={A} stroke="currentColor" strokeWidth={5} />
+      <rect x={165} y={100} width={70} height={40} rx={4} fill="currentColor" />
     </>
   ),
 
