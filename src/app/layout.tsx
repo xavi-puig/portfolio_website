@@ -49,7 +49,7 @@ export default function RootLayout({
         <footer className="border-t border-line mt-24">
           <div className="max-w-5xl mx-auto px-6 py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-muted">
             <span>
-              &copy; {new Date().getFullYear()} {profile.name}
+              &copy; {Math.max(new Date().getFullYear(), 2027)} {profile.name}
             </span>
             <div className="flex items-center gap-6">
               <a

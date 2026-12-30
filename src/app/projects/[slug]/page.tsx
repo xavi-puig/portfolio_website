@@ -12,7 +12,7 @@ import { Cover } from "@/components/Cover";
 import { AlsoByMe } from "@/components/AlsoByMe";
 import { pickRelated } from "@/lib/related";
 import { isCaseStudy, parseCaseStudy, plainText, type Block } from "@/lib/caseStudy";
-import { profile } from "@/lib/profile";
+import { LetsConnect } from "@/components/LetsConnect";
 import { InShort, ResultCallout, CaseStudyStory, caseStudyToc } from "@/components/case-study/CaseStudyBody";
 import type { Project } from "@/lib/notion";
 
@@ -147,16 +147,7 @@ export default async function ProjectPage({
 
         <div className={`mx-auto px-6 mt-20 ${showToc ? "max-w-3xl lg:max-w-[calc(180px+47rem)] lg:pl-[calc(180px+4rem+1.5rem)]" : "max-w-3xl"}`}>
           <NextProject next={next} nextPosition={nextPosition} compact />
-          <p className="mt-6 text-base text-muted">
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-fg underline decoration-line underline-offset-4 hover:decoration-fg transition-colors"
-            >
-              Contact me on LinkedIn <span aria-hidden="true">↗</span>
-            </a>
-          </p>
+          <LetsConnect compact className="mt-6" />
         </div>
       </article>
     );
@@ -259,6 +250,9 @@ export default async function ProjectPage({
       </div>
 
       <NextProject next={next} nextPosition={nextPosition} />
+      <div className="max-w-5xl mx-auto px-6">
+        <LetsConnect className="mt-6" />
+      </div>
     </article>
   );
 }
