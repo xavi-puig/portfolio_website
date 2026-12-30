@@ -1,11 +1,9 @@
 // A quiet mid-article note pointing to another article, Medium-style:
-// "Also by me: <Title>, <description>."
+// "Also by me: <Title>"
 import Link from "next/link";
 import type { Project } from "@/lib/notion";
-import { asClause } from "@/lib/related";
 
 export function AlsoByMe({ project, className = "mb-12" }: { project: Project; className?: string }) {
-  const clause = asClause(project.description);
   return (
     // Sits between two sections (which carry their own padding and divider),
     // marked by a thin bar in the article's colour.
@@ -17,7 +15,6 @@ export function AlsoByMe({ project, className = "mb-12" }: { project: Project; c
       >
         {project.title}
       </Link>
-      {clause ? `, ${clause}.` : "."}
     </aside>
   );
 }

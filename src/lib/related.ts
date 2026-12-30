@@ -20,10 +20,3 @@ export function pickRelated(current: Project, projects: Project[], skip?: Projec
   pool.sort((a, b) => b.shared - a.shared || a.distance - b.distance);
   return pool[0].p;
 }
-
-/** "How checkout trials…" → "how checkout trials…", keeping acronyms like "AI". */
-export function asClause(text: string): string {
-  const t = text.trim().replace(/[.\s]+$/, "");
-  if (!t) return "";
-  return /^[A-Z][A-Z]/.test(t) ? t : t[0].toLowerCase() + t.slice(1);
-}
