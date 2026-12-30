@@ -19,7 +19,8 @@ rendering in `src/components/case-study/`.
 Every block is optional: leave one out and nothing is drawn in its place.
 Headings match loosely (case and a trailing colon don't matter).
 
-1. `## In short`, then one paragraph per item, each starting with a **bold label and colon**:
+1. Optional: one short paragraph before `## In short` becomes the promise under the title (otherwise Description is used).
+2. `## In short`, then one paragraph per item, each starting with a **bold label and colon**:
    - **Problem:** …
    - **My role:** …
    - **Key decisions:** … (bullets right after the paragraph belong to it)

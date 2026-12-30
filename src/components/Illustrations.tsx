@@ -150,8 +150,13 @@ const ILLUSTRATIONS: Record<string, ReactNode> = {
   ),
 };
 
+// A new version of a page (slug ending in -v2, -v3…) keeps its illustration
+function artFor(slug: string) {
+  return ILLUSTRATIONS[slug] ?? ILLUSTRATIONS[slug.replace(/-v\d+$/, "")];
+}
+
 export function hasIllustration(slug: string): boolean {
-  return slug in ILLUSTRATIONS;
+  return Boolean(artFor(slug));
 }
 
 // Lo-fi riso treatment, applied to every illustration:
@@ -159,7 +164,7 @@ export function hasIllustration(slug: string): boolean {
 // - see-through ink that blends with what's under it (multiply; screen in dark mode)
 // - slightly wobbly edges (displacement) and paper grain (noise)
 export function Illustration({ slug }: { slug: string }) {
-  const art = ILLUSTRATIONS[slug];
+  const art = artFor(slug);
   if (!art) return null;
   const id = `illo-${slug}`;
   return (
