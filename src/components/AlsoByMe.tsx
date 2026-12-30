@@ -4,12 +4,12 @@ import Link from "next/link";
 import type { Project } from "@/lib/notion";
 import { asClause } from "@/lib/related";
 
-export function AlsoByMe({ project }: { project: Project }) {
+export function AlsoByMe({ project, className = "mb-12" }: { project: Project; className?: string }) {
   const clause = asClause(project.description);
   return (
     // Sits between two sections (which carry their own padding and divider),
     // marked by a thin bar in the article's colour.
-    <aside className="mb-12 border-l-2 border-[color:var(--project,var(--accent))] pl-4 text-base leading-relaxed text-muted">
+    <aside className={`${className} border-l-2 border-[color:var(--project,var(--accent))] pl-4 text-base leading-relaxed text-muted`}>
       <span className="font-medium text-fg">Also by me: </span>
       <Link
         href={`/projects/${project.slug}`}

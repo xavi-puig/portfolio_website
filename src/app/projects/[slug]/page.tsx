@@ -13,7 +13,7 @@ import { AlsoByMe } from "@/components/AlsoByMe";
 import { pickRelated } from "@/lib/related";
 import { isCaseStudy, parseCaseStudy, type Block } from "@/lib/caseStudy";
 import { profile } from "@/lib/profile";
-import { InShort, ResultCallout, CaseStudyStory } from "@/components/case-study/CaseStudyBody";
+import { InShort, ResultCallout, CaseStudyStory, caseStudyToc } from "@/components/case-study/CaseStudyBody";
 import type { Project } from "@/lib/notion";
 
 export const dynamic = "force-dynamic";
@@ -76,10 +76,18 @@ export default async function ProjectPage({
   // Case-study template: pages with an "In short" H2 (see docs/case-study-format.md)
   if (isCaseStudy(project.sections)) {
     const study = parseCaseStudy(project.intro as Block[], project.sections as never);
+    const toc = caseStudyToc(study);
+    const showToc = toc.length > 1;
+    const related = pickRelated(project, projects, next);
     return (
       <article className="case-study" style={{ "--project": tone.to } as React.CSSProperties}>
-        <div className="max-w-3xl mx-auto px-6">
-          <header className="rise pt-8 md:pt-14">
+        {/* On large screens: header above, "On this page" beside the body */}
+        <div
+          className={`mx-auto px-6 ${
+            showToc ? "max-w-3xl lg:max-w-5xl lg:grid lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-x-16" : "max-w-3xl"
+          }`}
+        >
+          <header className="rise pt-8 md:pt-14 min-w-0 lg:col-start-2">
             <Link
               href="/#work"
               className="group inline-flex items-center gap-2 text-sm text-muted hover:text-fg transition-colors"
@@ -95,30 +103,38 @@ export default async function ProjectPage({
             )}
           </header>
 
-          {study.inShort && <InShort data={study.inShort} />}
-          {study.result && <ResultCallout data={study.result} />}
-
-          {illustrated && (
-            <div
-              className="illo-cover relative mt-12 aspect-[16/9] overflow-hidden rounded-3xl ring-1 ring-line"
-              style={toneStyle(tone)}
-              aria-hidden="true"
-            >
-              <Illustration slug={project.slug} />
-            </div>
+          {showToc && (
+            <aside className="hidden lg:block lg:col-start-1 lg:row-start-2 pt-8">
+              <TableOfContents items={toc} />
+            </aside>
           )}
 
-          <div className="mt-14">
-            {study.intro.length > 0 && (
-              <div className="prose-content mb-14">
-                <NotionBlocks blocks={study.intro as never} />
+          <div className="min-w-0 lg:col-start-2 lg:row-start-2">
+            {study.inShort && <InShort data={study.inShort} />}
+            {study.result && <ResultCallout data={study.result} />}
+
+            {illustrated && (
+              <div
+                className="illo-cover relative mt-12 aspect-[16/9] overflow-hidden rounded-3xl ring-1 ring-line"
+                style={toneStyle(tone)}
+                aria-hidden="true"
+              >
+                <Illustration slug={project.slug} />
               </div>
             )}
-            <CaseStudyStory study={study} />
+
+            <div className="mt-14">
+              {study.intro.length > 0 && (
+                <div className="prose-content mb-14">
+                  <NotionBlocks blocks={study.intro as never} />
+                </div>
+              )}
+              <CaseStudyStory study={study} related={related} />
+            </div>
           </div>
         </div>
 
-        <div className="max-w-3xl mx-auto px-6 mt-20">
+        <div className={`mx-auto px-6 mt-20 ${showToc ? "max-w-3xl lg:max-w-5xl lg:pl-[calc(180px+4rem+1.5rem)]" : "max-w-3xl"}`}>
           <NextProject next={next} nextPosition={nextPosition} compact />
           <p className="mt-6 text-base text-muted">
             <a
