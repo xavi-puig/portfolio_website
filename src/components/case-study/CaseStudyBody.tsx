@@ -4,6 +4,8 @@
 import type { ReactNode } from "react";
 import type { Block, CaseStudy } from "@/lib/caseStudy";
 import { slugify } from "@/lib/colors";
+import type { Project } from "@/lib/notion";
+import { AlsoByMe } from "../AlsoByMe";
 import { NotionBlocks } from "../NotionBlock";
 import { CaseFigure } from "./CaseFigure";
 
@@ -88,7 +90,7 @@ export function ResultCallout({ data }: { data: NonNullable<CaseStudy["result"]>
 
 export function StorySection({ label, blocks, id }: { label: string; blocks: Block[]; id: string }) {
   return (
-    <section aria-labelledby={id} className="mt-14 first:mt-0">
+    <section aria-labelledby={id} className="mt-14">
       <Heading id={id}>{label}</Heading>
       <div className="prose-content mt-4">
         <Blocks blocks={blocks} alt={label} />
@@ -145,24 +147,47 @@ export function AboutBlock({ data }: { data: NonNullable<CaseStudy["about"]> }) 
   );
 }
 
-/** Story sections, Impact, What I learned, About this case (below the cover). */
-export function CaseStudyStory({ study }: { study: CaseStudy }) {
+/** Anchor ids for the story sections, unique and clear of the fixed block ids. */
+export function storyIds(study: CaseStudy): string[] {
   const used = new Set(["in-short", "result", "impact", "learned", "about-case"]);
-  const ids = study.sections.map((s, i) => {
+  return study.sections.map((s, i) => {
     let id = slugify(s.label) || `section-${i + 1}`;
     while (used.has(id)) id = `${id}-${i + 1}`;
     used.add(id);
     return id;
   });
+}
+
+/** "On this page" entries, using the Notion headings as written. */
+export function caseStudyToc(study: CaseStudy): { id: string; label: string }[] {
+  const ids = storyIds(study);
+  return [
+    ...(study.inShort ? [{ id: "in-short", label: study.inShort.label }] : []),
+    ...study.sections.map((s, i) => ({ id: ids[i], label: s.label })),
+    ...(study.impact ? [{ id: "impact", label: study.impact.label }] : []),
+    ...(study.learned ? [{ id: "learned", label: study.learned.label }] : []),
+    ...(study.about ? [{ id: "about-case", label: study.about.label }] : []),
+  ];
+}
+
+/** Story sections, Impact, What I learned, About this case (below the cover).
+ *  The "Also by me" note sits after the middle story section. */
+export function CaseStudyStory({ study, related }: { study: CaseStudy; related?: Project | null }) {
+  const ids = storyIds(study);
+  const noteAfter = Math.max(Math.ceil(study.sections.length / 2) - 1, 0);
   return (
     <>
       {study.sections.length > 0 && (
         <div>
           {study.sections.map((s, i) => (
-            <StorySection key={ids[i]} id={ids[i]} label={s.label} blocks={s.blocks} />
+            <div key={ids[i]} className="first:[&>section]:mt-0">
+              <StorySection id={ids[i]} label={s.label} blocks={s.blocks} />
+              {related && i === noteAfter && <AlsoByMe project={related} className="mt-10" />}
+            </div>
           ))}
         </div>
       )}
+      {related && study.sections.length === 0 && <AlsoByMe project={related} className="mt-10" />}
       {study.impact && <ImpactBlock data={study.impact} />}
       {study.learned && <LearnedBlock data={study.learned} />}
       {study.about && <AboutBlock data={study.about} />}
