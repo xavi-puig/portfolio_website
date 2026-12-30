@@ -26,7 +26,7 @@ Headings match loosely (case and a trailing colon don't matter).
    - **Key decisions:** … (bullets right after the paragraph belong to it)
    - **Result:** … → shown in its own highlighted block
    - Concept projects: **What I'd test:** … instead of Result (dashed block)
-3. `## Any heading that states the point`: 2 to 4 of these. One short paragraph and one image each.
+3. `## Any heading that states the point`: 2 to 4 of these. One short paragraph and one image each. Export new images at 16:9 (e.g. 1600×900); the frame follows each image's own shape, so wide flows and tall screens still fit (portrait capped at 4:5, 640px tall).
    **Write an image caption**: it's the alt text and shows under the image.
 4. `## Impact`: up to three bullets starting with a **bold figure**, e.g. `**+34%** free-to-paid conversion`,
    become large numbers. Any other text becomes the small "how it was measured" note.
