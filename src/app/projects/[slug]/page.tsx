@@ -122,6 +122,7 @@ export default async function ProjectPage({
                   project={project}
                   index={Math.max(position, 0)}
                   thumbnail
+                  pageScroll
                   className="mb-8 w-full aspect-[11/7] rounded-2xl"
                 />
                 <TableOfContents items={toc} />
@@ -205,7 +206,9 @@ export default async function ProjectPage({
             style={toneStyle(tone)}
             aria-hidden="true"
           >
-            <Illustration slug={project.slug} />
+            <div className="parallax-layer">
+              <Illustration slug={project.slug} />
+            </div>
           </div>
         </div>
       ) : (
