@@ -81,7 +81,7 @@ export default async function ProjectPage({
     const related = pickRelated(project, projects, next);
     return (
       <article className="case-study" style={{ "--project": tone.to } as React.CSSProperties}>
-        {/* On large screens: header above, "On this page" beside the body */}
+        {/* On large screens: "On this page" runs down the left from the top */}
         <div
           className={`mx-auto px-6 ${
             showToc ? "max-w-3xl lg:max-w-5xl lg:grid lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-x-16" : "max-w-3xl"
@@ -104,7 +104,7 @@ export default async function ProjectPage({
           </header>
 
           {showToc && (
-            <aside className="hidden lg:block lg:col-start-1 lg:row-start-2 pt-8">
+            <aside className="hidden lg:block lg:col-start-1 lg:row-start-1 lg:row-span-2 pt-14">
               <TableOfContents items={toc} />
             </aside>
           )}
