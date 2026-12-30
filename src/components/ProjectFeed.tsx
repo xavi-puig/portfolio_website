@@ -170,7 +170,7 @@ function StoryRow({ project, index }: { project: Project; index: number }) {
           {project.title}
         </h3>
         {project.description && (
-          <p className="mt-1.5 text-base text-muted leading-relaxed line-clamp-3">{project.description}</p>
+          <p className="mt-1.5 text-base text-muted leading-relaxed line-clamp-2 sm:line-clamp-3">{project.description}</p>
         )}
       </div>
       {/* Mobile: as tall as the text, drawing shown whole. Desktop: fixed landscape thumbnail. */}
