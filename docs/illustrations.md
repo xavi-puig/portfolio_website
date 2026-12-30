@@ -23,6 +23,7 @@ name the one tension or insight, then find a simple visual metaphor for it.
 | A/B testing → agentic | From one fork to many | A fork that keeps branching |
 | Trading bot → product decisions | Signal over noise | A noisy line with a calm trend through it |
 | Onboarding → activation | Less friction | Stairs smoothed into a ramp |
+| Fewer ad sizes, a bigger ad business | Standardise, then grow | A loose pile of odd shapes beside a tall wall of standard blocks |
 
 Avoid: literal objects standing for the domain (phones, robots, dumbbells),
 mascots, faces with expressions, logos, words. Letters are fine only when they
