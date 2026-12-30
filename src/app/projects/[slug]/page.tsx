@@ -11,6 +11,10 @@ import { Illustration, hasIllustration } from "@/components/Illustrations";
 import { Cover } from "@/components/Cover";
 import { AlsoByMe } from "@/components/AlsoByMe";
 import { pickRelated } from "@/lib/related";
+import { isCaseStudy, parseCaseStudy, type Block } from "@/lib/caseStudy";
+import { profile } from "@/lib/profile";
+import { InShort, ResultCallout, CaseStudyStory } from "@/components/case-study/CaseStudyBody";
+import type { Project } from "@/lib/notion";
 
 export const dynamic = "force-dynamic";
 
@@ -68,6 +72,68 @@ export default async function ProjectPage({
   const tone = getTone(Math.max(position, 0));
   const icon = getProjectIcon(project, tone);
   const illustrated = hasIllustration(project.slug);
+
+  // Case-study template: pages with an "In short" H2 (see docs/case-study-format.md)
+  if (isCaseStudy(project.sections)) {
+    const study = parseCaseStudy(project.intro as Block[], project.sections as never);
+    return (
+      <article className="case-study" style={{ "--project": tone.to } as React.CSSProperties}>
+        <div className="max-w-[37rem] mx-auto px-6">
+          <header className="rise pt-8 md:pt-14">
+            <Link
+              href="/#work"
+              className="group inline-flex items-center gap-2 text-sm text-muted hover:text-fg transition-colors"
+            >
+              <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-0.5" />
+              All projects
+            </Link>
+            <h1 className="mt-6 text-[2.125rem] sm:text-5xl font-semibold tracking-tight leading-[1.08] text-fg">
+              {project.title}
+            </h1>
+            {project.description && (
+              <p className="mt-4 text-lg md:text-xl text-muted leading-relaxed">{project.description}</p>
+            )}
+          </header>
+
+          {study.inShort && <InShort data={study.inShort} />}
+          {study.result && <ResultCallout data={study.result} />}
+
+          {illustrated && (
+            <div
+              className="illo-cover relative mt-12 aspect-[16/9] overflow-hidden rounded-3xl ring-1 ring-line"
+              style={toneStyle(tone)}
+              aria-hidden="true"
+            >
+              <Illustration slug={project.slug} />
+            </div>
+          )}
+
+          <div className="mt-14">
+            {study.intro.length > 0 && (
+              <div className="prose-content mb-14">
+                <NotionBlocks blocks={study.intro as never} />
+              </div>
+            )}
+            <CaseStudyStory study={study} />
+          </div>
+        </div>
+
+        <div className="max-w-[37rem] mx-auto px-6 mt-20">
+          <NextProject next={next} nextPosition={nextPosition} compact />
+          <p className="mt-6 text-base text-muted">
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-fg underline decoration-line underline-offset-4 hover:decoration-fg transition-colors"
+            >
+              Contact me on LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+          </p>
+        </div>
+      </article>
+    );
+  }
 
   // "Also by me" note, halfway through articles with at least two sections
   const related = sections.length >= 2 ? pickRelated(project, projects, next) : null;
@@ -163,41 +229,46 @@ export default async function ProjectPage({
         </div>
       </div>
 
-      {/* ── Next project ────────────────────────────────────────────────── */}
-      <div className="max-w-5xl mx-auto px-6">
-        {next ? (
-          <Link
-            href={`/projects/${next.slug}`}
-            className="group flex items-center justify-between gap-6 rounded-3xl border border-line bg-surface/60 p-6 md:p-10 transition-colors hover:bg-surface"
-          >
-            <div className="flex items-center gap-5 min-w-0">
-              <Cover
-                project={next}
-                index={nextPosition}
-                thumbnail
-                className="hidden sm:block shrink-0 w-28 h-20 md:w-36 md:h-24 rounded-2xl"
-              />
-              <div className="min-w-0">
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-subtle">Next project</p>
-                <p className="mt-3 text-2xl md:text-4xl font-semibold tracking-tight text-fg truncate transition-colors group-hover:text-accent">
-                  {next.title}
-                </p>
-              </div>
-            </div>
-            <span className="grid place-items-center size-12 md:size-14 shrink-0 rounded-full bg-fg text-bg transition-transform group-hover:translate-x-1">
-              <ArrowRight size={18} />
-            </span>
-          </Link>
-        ) : (
-          <Link
-            href="/#work"
-            className="group inline-flex items-center gap-2 text-muted hover:text-fg font-medium transition-colors"
-          >
-            <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-0.5" />
-            All projects
-          </Link>
-        )}
-      </div>
+      <NextProject next={next} nextPosition={nextPosition} />
     </article>
+  );
+}
+
+function NextProject({ next, nextPosition, compact = false }: { next: Project | null; nextPosition: number; compact?: boolean }) {
+  return (
+    <div className={compact ? "" : "max-w-5xl mx-auto px-6"}>
+      {next ? (
+        <Link
+          href={`/projects/${next.slug}`}
+          className={`group flex items-center justify-between gap-6 rounded-3xl border border-line bg-surface/60 transition-colors hover:bg-surface ${compact ? "p-5 md:p-6" : "p-6 md:p-10"}`}
+        >
+          <div className="flex items-center gap-5 min-w-0">
+            <Cover
+              project={next}
+              index={nextPosition}
+              thumbnail
+              className="hidden sm:block shrink-0 w-28 h-20 md:w-36 md:h-24 rounded-2xl"
+            />
+            <div className="min-w-0">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-subtle">Next project</p>
+              <p className={`mt-3 font-semibold tracking-tight text-fg transition-colors group-hover:text-accent ${compact ? "text-xl md:text-2xl line-clamp-2" : "text-2xl md:text-4xl truncate"}`}>
+                {next.title}
+              </p>
+            </div>
+          </div>
+          <span className="grid place-items-center size-12 md:size-14 shrink-0 rounded-full bg-fg text-bg transition-transform group-hover:translate-x-1">
+            <ArrowRight size={18} />
+          </span>
+        </Link>
+      ) : (
+        <Link
+          href="/#work"
+          className="group inline-flex items-center gap-2 text-muted hover:text-fg font-medium transition-colors"
+        >
+          <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-0.5" />
+          All projects
+        </Link>
+      )}
+    </div>
   );
 }

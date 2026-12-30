@@ -5,6 +5,7 @@ import {
   PageObjectResponse,
   RichTextItemResponse,
 } from "@notionhq/client/build/src/api-endpoints";
+import { fixtureProject, fixturesEnabled, loadFixtures } from "./fixtures";
 
 export const notion = new Client({
   auth: process.env.NOTION_API_KEY,
@@ -130,6 +131,11 @@ function pageToProject(page: PageObjectResponse): Project {
 // ─── API functions ────────────────────────────────────────────────────────────
 
 export const getProjects = cache(async (): Promise<Project[]> => {
+  const projects = await getNotionProjects();
+  return fixturesEnabled() ? withFixtures(projects) : projects;
+});
+
+async function getNotionProjects(): Promise<Project[]> {
   const databaseId = process.env.NOTION_PROJECTS_DATABASE_ID;
   if (!databaseId) {
     console.warn("NOTION_PROJECTS_DATABASE_ID not set – returning empty list");
@@ -146,10 +152,30 @@ export const getProjects = cache(async (): Promise<Project[]> => {
     .filter(isFullPage)
     .map(pageToProject)
     .filter((p) => p.slug);
-});
+}
+
+// Dev-only: local fixtures replace or add pages by slug (see fixtures.ts)
+function withFixtures(projects: Project[]): Project[] {
+  const merged = [...projects];
+  for (const f of loadFixtures()) {
+    const i = merged.findIndex((p) => p.slug === f.project.slug);
+    if (i === -1) merged.push(fixtureProject(f));
+    else merged[i] = fixtureProject(f, merged[i]);
+  }
+  return merged.sort((a, b) => a.order - b.order);
+}
 
 // cache(): generateMetadata and the page share one fetch per request
 export const getProjectBySlug = cache(async (slug: string): Promise<ProjectDetail | null> => {
+  if (fixturesEnabled()) {
+    const fixture = loadFixtures().find((f) => f.project.slug === slug);
+    if (fixture) {
+      const base = (await getNotionProjects().catch(() => [])).find((p) => p.slug === slug);
+      const { sections, intro } = splitByH2(fixture.blocks);
+      return { ...fixtureProject(fixture, base), sections, intro, allBlocks: fixture.blocks };
+    }
+  }
+
   const databaseId = process.env.NOTION_PROJECTS_DATABASE_ID;
   if (!databaseId) return null;
 
